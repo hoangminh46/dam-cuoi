@@ -83,9 +83,12 @@ const dl = s => { const m = /(\d{1,2})\/(\d{4})/.exec(s || ''); return m ? m[2] 
 const nowIdx = () => { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); };
 
 // ---------- Kết nối ----------
-// Link chia sẻ: .../#api=<url>&key=<mã> -> lưu vào máy rồi xoá khỏi thanh địa chỉ
+// URL Apps Script không phải bí mật: không có KEY thì API từ chối
+const API_URL = 'https://script.google.com/macros/s/AKfycbxWM6d5Ah1cOFAOm5klHtNKr6ifoXb8hW4xM1HkOLeCWJTfc12dNrNU1eBlIj5bcaPvDw/exec';
+localStorage.wd_api = API_URL;
+// Link chia sẻ: .../#key=<mã> -> lưu vào máy rồi xoá khỏi thanh địa chỉ
 const H = new URLSearchParams(location.hash.slice(1));
-if (H.get('api')) { localStorage.wd_api = H.get('api'); localStorage.wd_key = H.get('key') || ''; history.replaceState(null, '', location.pathname + location.search); }
+if (H.get('key')) { localStorage.wd_key = H.get('key'); history.replaceState(null, '', location.pathname + location.search); }
 let D = JSON.parse(localStorage.wd_data || 'null');
 let Q = Promise.resolve(); // hàng đợi ghi: giữ đúng thứ tự khi bấm nhanh liên tục
 
@@ -97,7 +100,7 @@ async function api(body) {
 }
 const persist = () => localStorage.wd_data = JSON.stringify(D);
 async function load() {
-  if (!localStorage.wd_api) return setup();
+  if (!localStorage.wd_key) return setup();
   try { D = await api({ action: 'all' }); persist(); render(); toast('Đã đồng bộ'); }
   catch (e) { toast('Không tải được: ' + e.message); if (!D) setup(e.message); }
 }
@@ -341,10 +344,9 @@ function setup(err) {
   $('#nav').innerHTML = '';
   $('#app').innerHTML = `<div class="card hero" style="margin-top:20px"><div class="big" style="font-size:28px">💍 Kế hoạch đám cưới</div><small>Kết nối với Google Sheets của hai bạn</small></div>
   <form class="card" id="setup">${err ? `<p style="color:var(--red)">${esc(err)}</p>` : ''}
-    <label>Link Apps Script (Web app URL)</label><input name="api" required placeholder="https://script.google.com/macros/s/…/exec" value="${esc(localStorage.wd_api || '')}">
-    <label>Mã truy cập</label><input name="key" required type="password">
-    <button class="btn w">Kết nối</button></form>`;
-  $('#setup').onsubmit = e => { e.preventDefault(); localStorage.wd_api = e.target.api.value.trim(); localStorage.wd_key = e.target.key.value; load(); };
+    <label>Mã truy cập</label><input name="key" required type="password" autofocus>
+    <button class="btn w">Vào</button></form>`;
+  $('#setup').onsubmit = e => { e.preventDefault(); localStorage.wd_key = e.target.key.value.trim(); load(); };
 }
 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
@@ -368,7 +370,7 @@ document.addEventListener('click', e => {
   else if (d.act === 'reload') load();
   else if (d.act === 'settings') settings();
   else if (d.act === 'share') {
-    const link = location.origin + location.pathname + '#api=' + encodeURIComponent(localStorage.wd_api) + '&key=' + encodeURIComponent(localStorage.wd_key);
+    const link = location.origin + location.pathname + '#key=' + encodeURIComponent(localStorage.wd_key);
     navigator.clipboard.writeText(link).then(() => toast('Đã copy link'), () => prompt('Copy link này:', link));
   }
   else if (d.act === 'logout') { if (confirm('Ngắt kết nối máy này?')) { localStorage.clear(); location.reload(); } }
