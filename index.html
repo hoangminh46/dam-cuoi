@@ -94,6 +94,18 @@ header h1{font-size:28px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{margin:0;font-weight:500}.opts input{position:absolute;opacity:0;width:0}
 .opts span{display:inline-block;border:1px solid var(--line2);border-radius:99px;padding:8px 14px;font-size:14px;cursor:pointer}
 .opts input:checked+span{background:var(--pink);border-color:var(--red);color:var(--red);font-weight:600}.opts input:focus-visible+span{outline:2px solid var(--red)}
+/* Lịch tháng kiểu plancuoi: số dương to, số âm nhỏ bên dưới, mùng 1 ghi cả tháng âm, chấm màu = có việc */
+.seg button{white-space:nowrap}.qa .btn{flex:1 1 auto;white-space:nowrap}@media (max-width:380px){.seg button{font-size:14px}}
+.cal{padding:14px 10px 10px}.cal-h{display:flex;align-items:center;gap:4px;padding:0 4px 8px}.cal-h .sp b{font-size:18px;font-weight:800;display:block}.cal-h .sp small{color:var(--mute);font-size:12px}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:2px}.cg .wd{font-size:12px;color:var(--ink3);font-weight:600;padding:4px 0 6px}
+.cg button{border:0;background:none;font:inherit;padding:4px 0 8px;border-radius:14px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;line-height:1.1;position:relative}
+.cg b{font-size:16px;font-weight:600;width:32px;height:32px;line-height:32px;border-radius:50%}.cg small{font-size:10.5px;color:var(--ink3);margin-top:1px}
+.cg .cn b{color:var(--red)}.cg .out{opacity:.35}.cg .l1 small{color:var(--red);font-weight:700}.cg .sel{background:var(--pink)}
+.cg .now b{background:var(--red);color:#fff}.cg .wed b{box-shadow:inset 0 0 0 2px var(--red)}.cg .wed:after{content:"♥";position:absolute;top:0;right:4px;color:var(--red);font-size:11px}
+.cg .hd{background:#ecf7ef}.cg .hd.sel{background:var(--pink)}.cg .hd small{color:var(--green);font-weight:700}
+.cg i{position:absolute;bottom:2px;width:5px;height:5px;border-radius:50%;background:var(--ink3)}.cg i.g{background:var(--green)}.cg i.r{background:var(--red)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--mute);padding:8px 4px 0;border-top:1px solid var(--line);margin-top:6px}.lg i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;background:var(--ink3)}
+.today{font-size:13px;color:var(--mute);margin:10px 4px 0;cursor:pointer}
 .step{display:flex;gap:8px;align-items:center}.step input{text-align:center;font-weight:700;font-size:17px}.step button{width:46px;height:46px;flex:none;border:1px solid var(--line2);border-radius:12px;background:#fff;font-size:22px;cursor:pointer;color:var(--ink)}
 </style>
 </head>
@@ -116,6 +128,74 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 // Deadline dạng "07/2027" hoặc "11–12/2027" -> số tháng tuyệt đối (lấy tháng cuối)
 const dl = s => { const m = /(\d{1,2})\/(\d{4})/.exec(s || ''); return m ? m[2] * 12 + (m[1] - 1) : Infinity; };
 const nowIdx = () => { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); };
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; // theo giờ máy, không dùng toISOString (UTC)
+const dmy = d => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+// "15/07/2027" -> "2027-07-15"; chỉ có tháng ("07/2027") thì null
+const dayKey = s => { const m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s || ''); return m ? `${m[3]}-${pad(m[2])}-${pad(m[1])}` : null; };
+
+// ---------- Âm lịch Việt Nam (thuật toán Hồ Ngọc Đức, múi giờ +7) ----------
+const INT = Math.floor, DR = Math.PI / 180, TZ = 7;
+function jdn(dd, mm, yy) {
+  const a = INT((14 - mm) / 12), y = yy + 4800 - a, m = mm + 12 * a - 3;
+  return dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - INT(y / 100) + INT(y / 400) - 32045;
+}
+function newMoonDay(k) {
+  const T = k / 1236.85, T2 = T * T, T3 = T2 * T;
+  let jd = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3 + 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * DR);
+  const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+  const Mp = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+  const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+  const s = x => Math.sin(x * DR);
+  const C1 = (0.1734 - 0.000393 * T) * s(M) + 0.0021 * s(2 * M) - 0.4068 * s(Mp) + 0.0161 * s(2 * Mp) - 0.0004 * s(3 * Mp)
+    + 0.0104 * s(2 * F) - 0.0051 * s(M + Mp) - 0.0074 * s(M - Mp) + 0.0004 * s(2 * F + M) - 0.0004 * s(2 * F - M)
+    - 0.0006 * s(2 * F + Mp) + 0.0010 * s(2 * F - Mp) + 0.0005 * s(2 * Mp + M);
+  const dt = T < -11 ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3 : -0.000278 + 0.000265 * T + 0.000262 * T2;
+  return INT(jd + C1 - dt + 0.5 + TZ / 24);
+}
+function sunSector(day) { // kinh độ mặt trời, chia 12 cung (mỗi cung 30°)
+  const T = (day - 0.5 - TZ / 24 - 2451545) / 36525, T2 = T * T;
+  const M = 357.5291 + 35999.0503 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+  let L = (280.46645 + 36000.76983 * T + 0.0003032 * T2 + (1.9146 - 0.004817 * T - 0.000014 * T2) * Math.sin(DR * M)
+    + (0.019993 - 0.000101 * T) * Math.sin(DR * 2 * M) + 0.00029 * Math.sin(DR * 3 * M)) * DR;
+  L -= Math.PI * 2 * INT(L / (Math.PI * 2));
+  return INT(L / Math.PI * 6);
+}
+function month11(yy) { const k = INT((jdn(31, 12, yy) - 2415021) / 29.530588853), nm = newMoonDay(k); return sunSector(nm) >= 9 ? newMoonDay(k - 1) : nm; }
+function leapOffset(a11) {
+  const k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+  let last, i = 1, arc = sunSector(newMoonDay(k + i));
+  do { last = arc; i++; arc = sunSector(newMoonDay(k + i)); } while (arc !== last && i < 14);
+  return i - 1;
+}
+// Date -> { d, m, y, leap, jd } âm lịch
+function lunar(date) {
+  const yy = date.getFullYear(), day = jdn(date.getDate(), date.getMonth() + 1, yy), k = INT((day - 2415021.076998695) / 29.530588853);
+  let start = newMoonDay(k + 1); if (start > day) start = newMoonDay(k);
+  let a11 = month11(yy), b11 = a11, y;
+  if (a11 >= start) { y = yy; a11 = month11(yy - 1); } else { y = yy + 1; b11 = month11(yy + 1); }
+  const diff = INT((start - a11) / 29);
+  let m = diff + 11, leap = false;
+  if (b11 - a11 > 365) { const lo = leapOffset(a11); if (diff >= lo) { m = diff + 10; leap = diff === lo; } }
+  if (m > 12) m -= 12;
+  if (m >= 11 && diff < 4) y--;
+  return { d: day - start + 1, m, y, leap, jd: day };
+}
+const CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'], CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+const yearName = y => CAN[(y + 6) % 10] + ' ' + CHI[(y + 8) % 12];
+const dayName = jd => CAN[(jd + 9) % 10] + ' ' + CHI[(jd + 1) % 12];
+const alStr = date => { const L = lunar(date); return `${L.d}/${L.m}${L.leap ? ' nhuận' : ''} ÂL`; };
+// Ngày hoàng đạo: thần trực ngày theo tháng âm. Thanh Long bắt đầu ở chi Tý (tháng 1, 7), Dần (2, 8)… Tuất (6, 12)
+const THAN = ['Thanh Long', 'Minh Đường', 'Thiên Hình', 'Chu Tước', 'Kim Quỹ', 'Kim Đường', 'Bạch Hổ', 'Ngọc Đường', 'Thiên Lao', 'Huyền Vũ', 'Tư Mệnh', 'Câu Trận'];
+const hoangDao = date => { const L = lunar(date), i = ((L.jd + 1) % 12 - ((L.m - 1) % 6) * 2 + 12) % 12; return { than: THAN[i], good: [0, 1, 4, 5, 7, 10].includes(i) }; };
+// Kim Lâu theo tuổi mụ cô dâu: năm âm lúc cưới − năm âm lúc sinh + 1, chia 9 dư 1/3/6/8 là phạm
+const KL = { 1: 'Kim Lâu Thân', 3: 'Kim Lâu Thê', 6: 'Kim Lâu Tử', 8: 'Kim Lâu Lục Súc' };
+const kimLau = (date, birth) => { if (!birth) return null; const age = lunar(date).y - lunar(new Date(birth + 'T00:00')).y + 1; return { age, kl: KL[age % 9] }; };
+// Nhãn ngắn cho 1 ngày: hoàng đạo/hắc đạo + Kim Lâu (nếu đã nhập ngày sinh cô dâu)
+const xemNgay = date => { const h = hoangDao(date), k = kimLau(date, cfg('sinh_co_dau'));
+  return `<span class="pill ${h.good ? 'g' : ''}">${h.good ? 'Hoàng đạo' : 'Hắc đạo'} · ${h.than}</span>` +
+    (k ? `<span class="pill ${k.kl ? 'r' : 'g'}">Cô dâu ${k.age} tuổi mụ · ${k.kl ? 'phạm ' + k.kl : 'không phạm Kim Lâu'}</span>` : `<button class="pill" data-act="settings">Nhập ngày sinh cô dâu để xem Kim Lâu</button>`); };
+const wdLong = date => date.toLocaleDateString('vi-VN', { weekday: 'long' }).replace(/^./, c => c.toUpperCase());
 
 // ---------- Kết nối ----------
 // URL Apps Script không phải bí mật: không có KEY thì API từ chối
@@ -160,8 +240,8 @@ const O = {
   xe: ['Không', 'Có'], ben: ['Nhà trai', 'Nhà gái'],
 };
 const F = {
-  Checklist: [['noi_dung', 'Nội dung công việc', 'area'], ['giai_doan', 'Giai đoạn', 'list'], ['hang_muc', 'Hạng mục', 'list'], ['phu_trach', 'Người phụ trách', 'list'], ['uu_tien', 'Ưu tiên', 'sel'], ['deadline', 'Deadline (vd 07/2027)'], ['trang_thai', 'Trạng thái', 'sel'], ['luu_y', 'Lưu ý & kinh nghiệm', 'area']],
-  ChiPhi: [['hang_muc', 'Hạng mục chi tiết'], ['nhom', 'Nhóm chi phí', 'list'], ['ben_chi', 'Trạng thái / Bên chi', 'sel'], ['moc_chi', 'Mốc chi (vd 07/2027)'], ['du_kien', 'Dự kiến chi', 'money'], ['thuc_chi', 'Thực chi', 'money'], ['da_tra', 'Đã thanh toán', 'money'], ['vendor', 'Thông tin vendor', 'area'], ['ghi_chu', 'Ghi chú', 'area']],
+  Checklist: [['noi_dung', 'Nội dung công việc', 'area'], ['giai_doan', 'Giai đoạn', 'list'], ['hang_muc', 'Hạng mục', 'list'], ['phu_trach', 'Người phụ trách', 'list'], ['uu_tien', 'Ưu tiên', 'sel'], ['deadline', 'Deadline (vd 07/2027, hoặc 15/07/2027 để hiện trên lịch)'], ['trang_thai', 'Trạng thái', 'sel'], ['luu_y', 'Lưu ý & kinh nghiệm', 'area']],
+  ChiPhi: [['hang_muc', 'Hạng mục chi tiết'], ['nhom', 'Nhóm chi phí', 'list'], ['ben_chi', 'Trạng thái / Bên chi', 'sel'], ['moc_chi', 'Mốc chi (vd 07/2027, hoặc 15/07/2027 để hiện trên lịch)'], ['du_kien', 'Dự kiến chi', 'money'], ['thuc_chi', 'Thực chi', 'money'], ['da_tra', 'Đã thanh toán', 'money'], ['vendor', 'Thông tin vendor', 'area'], ['ghi_chu', 'Ghi chú', 'area']],
   Khach: [['ten', 'Họ và tên'], ['ben', 'Bên', 'sel'], ['nhom', 'Nhóm khách', 'list'], ['sdt', 'Số điện thoại', 'tel'], ['so_nguoi', 'Số người dự', 'num'], ['xac_nhan', 'Xác nhận đi', 'sel'], ['moi', 'Trạng thái mời', 'sel'], ['hinh_thuc', 'Hình thức mời', 'sel'], ['xe', 'Nhà trai: cần xe đưa đón? · Nhà gái: đi đưa dâu xuống HP?', 'sel'], ['ghi_chu', 'Ghi chú (đi cùng, ăn chay…)', 'area']],
   LichTrinh: [['ngay', 'Ngày', 'list'], ['gio', 'Khung giờ'], ['dia_diem', 'Địa điểm'], ['hoat_dong', 'Hoạt động chính', 'area'], ['phu_trach', 'Người phụ trách'], ['sdt', 'SĐT liên hệ', 'tel'], ['ghi_chu', 'Ghi chú an toàn / hậu cần', 'area']],
   XeCo: [['loai_xe', 'Loại xe'], ['tuyen', 'Tuyến đường'], ['nha_xe', 'Nhà xe / Tài xế'], ['bien_so', 'Biển số & số chỗ'], ['truong_xe', 'Trưởng xe phụ trách'], ['sdt', 'SĐT tài xế', 'tel'], ['trang_thai', 'Trạng thái / Ghi chú']],
@@ -218,10 +298,10 @@ const GI = [[/pháp lý|sức khỏe/i, 'board'], [/tiệc|nhà hàng/i, 'venue'
   [/bố mẹ/i, 'aodai'], [/ăn hỏi/i, 'mamqua'], [/xe|cưới xa/i, 'honeymoon'], [/thiệp/i, 'invitation'], [/hoa/i, 'bouquet'], [/makeup|trang điểm/i, 'makeup']];
 const gIcon = g => (GI.find(([re]) => re.test(g)) || [, 'coin'])[1];
 // Lối tắt trang chủ: [icon, nhãn, tab, khoá S cần đặt, giá trị]
-const QG = [['todo', 'Việc cần làm', 'viec'], ['coin', 'Chi phí', 'chi'], ['guests', 'Khách mời', 'khach', 'ksub', 'Khách mời'], ['envelope', 'Sổ mừng', 'khach', 'ksub', 'Sổ mừng'],
-  ['calendar', 'Lịch trình', 'lich', 'lsub', 'Lịch trình'], ['honeymoon', 'Xe cộ', 'lich', 'lsub', 'Xe cộ'], ['house', 'Khách sạn', 'lich', 'lsub', 'Khách sạn'], ['heart', 'Ngày cưới & ngân sách']];
-const S = { tab: 'home', viec: 'Chưa xong', ben: 'Nhà trai', kf: 'Tất cả', ksub: 'Khách mời', lsub: 'Lịch trình', q: '' };
-const TABS = [['home', 'Tổng quan'], ['viec', 'Việc cần làm'], ['chi', 'Chi phí'], ['khach', 'Khách mời'], ['lich', 'Lịch trình']];
+const QG = [['todo', 'Checklist', 'viec'], ['coin', 'Chi phí', 'chi'], ['guests', 'Khách mời', 'khach', 'ksub', 'Khách mời'], ['envelope', 'Sổ mừng', 'khach', 'ksub', 'Sổ mừng'],
+  ['calendar', 'Lịch âm dương', 'lich', 'lsub', 'Lịch'], ['honeymoon', 'Xe cộ', 'lich', 'lsub', 'Xe cộ'], ['house', 'Khách sạn', 'lich', 'lsub', 'Khách sạn'], ['heart', 'Ngày cưới & ngân sách']];
+const S = { tab: 'home', viec: 'Chưa xong', ben: 'Nhà trai', kf: 'Tất cả', ksub: 'Khách mời', lsub: 'Lịch', q: '', cm: nowIdx(), cd: iso(new Date()) };
+const TABS = [['home', 'Tổng quan'], ['viec', 'Checklist'], ['chi', 'Chi phí'], ['khach', 'Khách mời'], ['lich', 'Lịch']];
 const seg = (key, opts) => `<div class="seg">${opts.map(o => `<button data-set="${key}|${o}" class="${S[key] === o ? 'on' : ''}">${o}</button>`).join('')}</div>`;
 const chips = (key, opts) => `<div class="chips">${opts.map(([v, l]) => `<button class="chip ${S[key] === v ? 'on' : ''}" data-set="${key}|${v}">${l ?? v}</button>`).join('')}</div>`;
 const search = ph => `<input class="search" type="search" placeholder="${ph}" value="${esc(S.q)}" data-q>`;
@@ -244,10 +324,11 @@ function home() {
   const m = money(), gt = guests('Nhà trai'), gg = guests('Nhà gái'), now = nowIdx();
   const due = ck.filter(r => r.trang_thai !== 'Đã xong' && dl(r.deadline) <= now + 1).sort((a, b) => dl(a.deadline) - dl(b.deadline));
   const mung = sum(D.SoMung, r => num(r.so_tien));
-  return `
+  const td = new Date();
+  return `<div class="today" data-go="lich|lsub|Lịch">Hôm nay: ${wdLong(td)}, ${dmy(td)} · ${alStr(td)}</div>
   <div class="card hero"><img class="art" src="${IMG('mascot/' + (days === null ? 'think' : 'wave'))}" alt="">
     <div class="top">${days === null ? `<small>Đến ngày cưới</small><div class="big">Chưa có ngày</div><button class="btn o" style="margin-top:10px" data-act="settings">Đặt ngày cưới</button>`
-      : `<small>${days >= 0 ? 'Còn' : 'Đã cưới được'}</small><div class="big">${Math.abs(days)} ngày</div><small>${new Date(wd + 'T00:00').toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' })}</small>`}</div>
+      : `<small>${days >= 0 ? 'Còn' : 'Đã cưới được'}</small><div class="big">${Math.abs(days)} ngày</div><small>${new Date(wd + 'T00:00').toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' })}<br>${alStr(new Date(wd + 'T00:00'))} · năm ${yearName(lunar(new Date(wd + 'T00:00')).y)}</small><div class="qa">${xemNgay(new Date(wd + 'T00:00'))}</div>`}</div>
     <div class="row" style="margin-top:12px"><small class="sp">Tiến độ chuẩn bị · ${done}/${ck.length} việc</small><b>${pct}%</b></div>
     <div class="bar"><i style="width:${pct}%"></i></div>
   </div>
@@ -272,7 +353,7 @@ function viecItem(r) {
   const late = r.trang_thai !== 'Đã xong' && dl(r.deadline) < nowIdx();
   return `<div class="item ${r.trang_thai === 'Đã xong' ? 'done' : ''}" data-edit="Checklist|${esc(r.id)}">
     <span class="dot" style="background:${{ 'Cao': 'var(--red)', 'Trung bình': 'var(--amber)' }[r.uu_tien] || '#ccc'}"></span>
-    <div class="sp"><div class="t">${esc(r.noi_dung)}</div><div class="m">${esc(r.hang_muc)} · ${esc(r.phu_trach)} · <span style="${late ? 'color:var(--red);font-weight:600' : ''}">${esc(r.deadline)}${late ? ' (quá hạn)' : ''}</span></div></div>
+    <div class="sp"><div class="t">${esc(r.noi_dung)}</div><div class="m">${esc(r.hang_muc)} · ${esc(r.phu_trach)} · <span style="${late ? 'color:var(--red);font-weight:600' : ''}">${esc(r.deadline)}${dayKey(r.deadline) ? ' · ' + alStr(new Date(dayKey(r.deadline) + 'T00:00')) : ''}${late ? ' (quá hạn)' : ''}</span></div></div>
     ${pill('Checklist', r, 'trang_thai')}</div>`;
 }
 function viec() {
@@ -344,6 +425,7 @@ function soMung() {
 }
 
 function lich() {
+  if (S.lsub === 'Lịch') return seg('lsub', ['Lịch', 'Lịch trình', 'Xe cộ', 'Khách sạn']) + cal();
   const sub = S.lsub, sheet = { 'Lịch trình': 'LichTrinh', 'Xe cộ': 'XeCo', 'Khách sạn': 'KhachSan' }[sub], list = D[sheet].filter(match);
   const body = {
     LichTrinh: r => `<div class="t">${esc(r.ngay)} · ${esc(r.gio)}</div><div>${esc(r.hoat_dong)}</div><div class="m">${icon('pin', 'i s')}${esc(r.dia_diem)} · ${icon('user', 'i s')}${esc(r.phu_trach)}</div>${r.ghi_chu ? `<div class="m" style="color:var(--amber)">${icon('alert', 'i s')}${esc(r.ghi_chu)}</div>` : ''}${r.sdt ? `<div class="m">${tel(r.sdt)}</div>` : ''}`,
@@ -351,7 +433,40 @@ function lich() {
     KhachSan: r => `<div class="t">${esc(r.dau_cau)} · ${esc(r.muc_dich)}</div><div class="m">${esc(r.ten_dia_chi || 'Chưa chọn khách sạn')}${r.ngay ? ' · ' + esc(r.ngay) : ''}${r.so_phong ? ' · ' + esc(r.so_phong) + ' phòng' : ''}</div>${r.sdt ? `<div class="m">${tel(r.sdt)}</div>` : ''}<div class="m">${esc(r.trang_thai)}</div>`,
   }[sheet];
   const items = list.map(r => `<div class="item" data-edit="${sheet}|${esc(r.id)}"><div class="sp">${body(r)}</div></div>`).join('');
-  return seg('lsub', ['Lịch trình', 'Xe cộ', 'Khách sạn']) + search('Tìm…') + (list.length ? (sheet === 'LichTrinh' ? `<div class="tl">${items}</div>` : items) : empty('Chưa có mục nào')) + fab(sheet);
+  return seg('lsub', ['Lịch', 'Lịch trình', 'Xe cộ', 'Khách sạn']) + search('Tìm…') + (list.length ? (sheet === 'LichTrinh' ? `<div class="tl">${items}</div>` : items) : empty('Chưa có mục nào')) + fab(sheet);
+}
+
+// Việc và khoản chi có ngày cụ thể (dd/mm/yyyy) -> { 'yyyy-mm-dd': [...] }
+function events() {
+  const E = {}, add = (k, x) => k && (E[k] = E[k] || []).push(x);
+  for (const r of D.Checklist) add(dayKey(r.deadline), { r, done: r.trang_thai === 'Đã xong' });
+  for (const r of D.ChiPhi) add(dayKey(r.moc_chi), { r, chi: true, done: r.ben_chi === 'Đã chi' || r.ben_chi === 'Bố mẹ lo' });
+  return E;
+}
+function cal() {
+  const y = INT(S.cm / 12), mo = S.cm % 12, lead = (new Date(y, mo, 1).getDay() + 6) % 7, n = new Date(y, mo + 1, 0).getDate();
+  const E = events(), today = iso(new Date()), wd = cfg('ngay_cuoi'), L1 = lunar(new Date(y, mo, 1)), L2 = lunar(new Date(y, mo, n));
+  const cells = Array.from({ length: Math.ceil((lead + n) / 7) * 7 }, (_, i) => {
+    const d = new Date(y, mo, i - lead + 1), k = iso(d), L = lunar(d), ev = E[k] || [];
+    const dot = !ev.length ? '' : ev.every(e => e.done) ? 'g' : k < today ? 'r' : '';
+    const cls = [d.getMonth() !== mo && 'out', d.getDay() === 0 && 'cn', L.d === 1 && 'l1', k === today && 'now', k === S.cd && 'sel', k === wd && 'wed', S.hd && hoangDao(d).good && 'hd'].filter(Boolean).join(' ');
+    return `<button class="${cls}" data-day="${k}" aria-label="${dmy(d)}, ${alStr(d)}"><b>${d.getDate()}</b><small>${L.d === 1 ? `${L.d}/${L.m}${L.leap ? 'n' : ''}` : L.d}</small>${ev.length ? `<i class="${dot}"></i>` : ''}</button>`;
+  }).join('');
+  const sd = new Date(S.cd + 'T00:00'), SL = lunar(sd), ev = E[S.cd] || [];
+  const monthOnly = D.Checklist.filter(r => !dayKey(r.deadline) && dl(r.deadline) === S.cm);
+  return `<div class="card cal">
+    <div class="cal-h"><button class="ib" data-cal="-1" aria-label="Tháng trước">‹</button>
+      <div class="sp" style="text-align:center"><b>Tháng ${mo + 1}/${y}</b><small>ÂL tháng ${L1.m}${L1.m !== L2.m ? '–' + L2.m : ''} · năm ${yearName(L2.y)}</small></div>
+      <button class="ib" data-cal="1" aria-label="Tháng sau">›</button></div>
+    <div class="chips" style="justify-content:center;padding-bottom:8px">${S.cm !== nowIdx() ? `<button class="chip" data-cal="today">Hôm nay</button>` : ''}${wd ? `<button class="chip" data-cal="wd">♥ Tháng cưới</button>` : ''}<button class="chip ${S.hd ? 'on' : ''}" data-cal="hd">Ngày hoàng đạo</button></div>
+    <div class="cg">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(w => `<span class="wd">${w}</span>`).join('')}${cells}</div>
+    <div class="lg"><span><i style="background:var(--green)"></i>Đã xong</span><span><i></i>Có việc</span><span><i style="background:var(--red)"></i>Quá hạn</span>${S.hd ? '<span><i style="background:#bfe5c9"></i>Ngày hoàng đạo</span>' : ''}</div></div>
+  <h2>${tile('calendar')}<span class="sp" style="color:var(--ink);font-weight:800;font-size:16px">${wdLong(sd)}, ${dmy(sd)}<br><small style="font-weight:500;font-size:13px;color:var(--mute)">${alStr(sd)} · ngày ${dayName(SL.jd)} · năm ${yearName(SL.y)}</small></span></h2>
+  <div class="qa" style="margin:0 2px 8px">${xemNgay(sd)}</div>
+  ${S.cd === wd ? `<div class="card hero" style="padding:14px 16px"><b>♥ Ngày cưới</b></div>` : ''}
+  ${ev.map(({ r, chi }) => chi ? `<div class="item" data-edit="ChiPhi|${esc(r.id)}"><div class="sp"><div class="t">${esc(r.hang_muc)}</div><div class="m">Chi phí · ${esc(r.nhom)}</div></div><div class="amt"><b>${tr(num(r.thuc_chi) || num(r.du_kien))}</b><br>${pill('ChiPhi', r, 'ben_chi')}</div></div>` : viecItem(r)).join('')}
+  <div class="qa"><button class="btn o sp" data-new="Checklist" data-def='${esc(JSON.stringify({ trang_thai: 'Chưa làm', uu_tien: 'Trung bình', deadline: dmy(sd) }))}'>${icon('plus', 'i s')}Thêm việc ngày này</button>${S.cd !== wd ? `<button class="btn o" data-act="setwd">♥ Chọn làm ngày cưới</button>` : ''}</div>
+  ${monthOnly.length ? `<h3>Việc hạn trong tháng ${mo + 1}/${y} (chưa có ngày cụ thể)<span>${monthOnly.length}</span></h3>${monthOnly.map(viecItem).join('')}` : ''}`;
 }
 
 // ---------- Form sửa / thêm ----------
@@ -386,7 +501,8 @@ function openForm(sheet, row, isNew) {
 function settings() {
   const sh = $('#sheet');
   sh.innerHTML = `<form><div class="hdl"></div><div class="row"><b class="sp sh-t">Cài đặt</b><button type="button" class="ib" data-close aria-label="Đóng">${icon('x')}</button></div>
-    <label>Ngày cưới (ngày tiệc chính)</label><input type="date" name="ngay_cuoi" value="${esc(cfg('ngay_cuoi'))}">
+    <label>Ngày cưới (ngày tiệc chính)</label><input type="date" name="ngay_cuoi" value="${esc(cfg('ngay_cuoi'))}"><small data-al style="color:var(--mute)">${cfg('ngay_cuoi') ? alStr(new Date(cfg('ngay_cuoi') + 'T00:00')) : ''}</small>
+    <label>Ngày sinh cô dâu (dương lịch, để xem Kim Lâu)</label><input type="date" name="sinh_co_dau" value="${esc(cfg('sinh_co_dau'))}">
     <label>Ngân sách 2 vợ chồng (không tính phần bố mẹ lo) <span data-fmt="ngan_sach">${cfg('ngan_sach') ? vnd(cfg('ngan_sach')) : ''}</span></label><input name="ngan_sach" inputmode="numeric" data-money value="${esc(cfg('ngan_sach'))}">
     ${field(['mam_trai', 'Người / mâm nhà trai', 'num'], cfg('mam_trai'))}${field(['mam_gai', 'Người / mâm nhà gái', 'num'], cfg('mam_gai'))}
     <button class="btn w">Lưu</button>
@@ -397,9 +513,9 @@ function settings() {
   const form = sh.querySelector('form');
   form.onsubmit = e => {
     e.preventDefault();
-    for (const k of ['ngay_cuoi', 'ngan_sach', 'mam_trai', 'mam_gai']) {
+    for (const k of ['ngay_cuoi', 'sinh_co_dau', 'ngan_sach', 'mam_trai', 'mam_gai']) {
       let v = form.elements[k].value.trim();
-      if (k !== 'ngay_cuoi') v = v.replace(/\D/g, '') === '' ? '' : Number(v.replace(/\D/g, ''));
+      if (!['ngay_cuoi', 'sinh_co_dau'].includes(k)) v = v.replace(/\D/g, '') === '' ? '' : Number(v.replace(/\D/g, ''));
       if (String(v) !== String(cfg(k) ?? '')) save('CaiDat', { key: k, value: v });
     }
     sh.hidden = true;
@@ -418,10 +534,13 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 
 // ---------- Sự kiện ----------
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-tab],[data-go],[data-step],[data-set],[data-cycle],[data-edit],[data-new],[data-act],[data-close],[data-amt]');
+  const el = e.target.closest('[data-cal],[data-day],[data-tab],[data-go],[data-step],[data-set],[data-cycle],[data-edit],[data-new],[data-act],[data-close],[data-amt]');
   if (!el) { if (e.target.id === 'sheet') e.target.hidden = true; return; }
   const d = el.dataset;
-  if (d.tab) { S.tab = d.tab; S.q = ''; render(); scrollTo(0, 0); }
+  if (d.cal) { if (d.cal === 'hd') { S.hd = !S.hd; return render(); }
+    S.cm = d.cal === 'today' ? nowIdx() : d.cal === 'wd' ? dl(dmy(new Date(cfg('ngay_cuoi') + 'T00:00'))) : S.cm + Number(d.cal); render(); }
+  else if (d.day) { S.cd = d.day; const dd = new Date(d.day + 'T00:00'); S.cm = dd.getFullYear() * 12 + dd.getMonth(); render(); }
+  else if (d.tab) { S.tab = d.tab; S.q = ''; render(); scrollTo(0, 0); }
   else if (d.go !== undefined) { const [t, k, v] = d.go.split('|'); if (!t) return settings(); if (k) S[k] = v; S.tab = t; S.q = ''; render(); scrollTo(0, 0); }
   else if (d.step) { const [k, n] = d.step.split('|'), i = el.form.elements[k]; i.value = Math.max(0, num(i.value) + Number(n)); }
   else if (d.set) { const [k, v] = d.set.split('|'); S[k] = v; render(); }
@@ -436,6 +555,8 @@ document.addEventListener('click', e => {
   else if (d.amt) $('#quickMung').so_tien.value = d.amt;
   else if (d.act === 'reload') load();
   else if (d.act === 'settings') settings();
+  else if (d.act === 'setwd') { const sd = new Date(S.cd + 'T00:00'), h = hoangDao(sd), k = kimLau(sd, cfg('sinh_co_dau'));
+    if (confirm(`Đặt ngày cưới là ${dmy(sd)} (${alStr(sd)})?\n${h.good ? 'Ngày hoàng đạo' : 'Lưu ý: ngày hắc đạo'} (${h.than})${k ? (k.kl ? '\nLưu ý: cô dâu phạm ' + k.kl : '\nCô dâu không phạm Kim Lâu') : ''}`)) save('CaiDat', { key: 'ngay_cuoi', value: S.cd }); }
   else if (d.act === 'share') {
     const link = location.origin + location.pathname + '#key=' + encodeURIComponent(localStorage.wd_key);
     navigator.clipboard.writeText(link).then(() => toast('Đã copy link'), () => prompt('Copy link này:', link));
@@ -443,6 +564,7 @@ document.addEventListener('click', e => {
   else if (d.act === 'logout') { if (confirm('Ngắt kết nối máy này?')) { localStorage.clear(); location.reload(); } }
 });
 document.addEventListener('input', e => {
+  if (e.target.name === 'ngay_cuoi') $('[data-al]').textContent = e.target.value ? alStr(new Date(e.target.value + 'T00:00')) : '';
   if (e.target.hasAttribute('data-q')) { S.q = e.target.value; render(); }
   if (e.target.hasAttribute('data-money')) { const n = e.target.value.replace(/\D/g, ''), s = document.querySelector(`[data-fmt="${e.target.name}"]`); if (s) s.textContent = n ? vnd(n) : ''; }
 });
@@ -461,6 +583,12 @@ if (location.search.includes('test')) {
   console.assert(dl('07/2027') === 2027 * 12 + 6, 'dl thường');
   console.assert(dl('11–12/2027') === 2027 * 12 + 11, 'dl khoảng tháng');
   console.assert(dl('') === Infinity, 'dl rỗng');
+  console.assert(dl('15/07/2027') === 2027 * 12 + 6 && dayKey('15/7/2027') === '2027-07-15' && dayKey('07/2027') === null, 'dayKey');
+  const al = (d, m, y) => { const L = lunar(new Date(y, m - 1, d)); return `${L.d}/${L.m}/${L.y}${L.leap ? 'n' : ''}`; };
+  console.assert(al(7, 12, 2026) === '29/10/2026' && al(6, 2, 2027) === '1/1/2027' && al(20, 1, 1999) === '4/12/1998' && al(22, 3, 2023) === '1/2/2023n', 'âm lịch');
+  const kl = (d, b) => (kimLau(new Date(d + 'T00:00'), b) || {}).kl;
+  console.assert(kl('2027-11-20', '1999-01-20') === 'Kim Lâu Thê' && !kl('2027-01-20', '1999-01-20') && !kl('2028-11-20', '1999-01-20') && kimLau(new Date(), '') === null, 'kim lâu');
+  console.assert(yearName(2027) === 'Đinh Mùi' && dayName(jdn(1, 1, 2000)) === 'Mậu Ngọ', 'can chi');
   const keep = D; D = { CaiDat: [{ key: 'ngan_sach', value: 100 }, { key: 'mam_gai', value: 6 }], SoMung: [],
     ChiPhi: [{ du_kien: 50, thuc_chi: '', da_tra: 20, ben_chi: 'Chưa chi' }, { du_kien: 30, thuc_chi: 40, da_tra: 40, ben_chi: 'Bố mẹ lo' }, { du_kien: 10, thuc_chi: 12, da_tra: 0, ben_chi: 'Đã cọc' }],
     Khach: [{ ben: 'Nhà gái', so_nguoi: 4, xac_nhan: 'Chắc chắn' }, { ben: 'Nhà gái', so_nguoi: 3, xac_nhan: 'Không đi' }, { ben: 'Nhà gái', so_nguoi: 3, xac_nhan: 'Dự kiến', hinh_thuc: 'Mời thiệp' }] };
