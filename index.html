@@ -8,7 +8,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Đám cưới">
 <title>Kế hoạch đám cưới</title>
-<link rel="icon" href="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Ring/3D/ring_3d.png">
+<link rel="icon" href="img/ring.webp">
+<link rel="apple-touch-icon" href="img/ring.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -75,6 +76,25 @@ svg.i.s{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
 input[type=search]{padding-left:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 14px center/18px}
 .btn.o{display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .gh{align-items:center;font-size:15px;font-weight:700;color:var(--ink);margin-top:22px}.gh>span:last-child{color:var(--mute);font-weight:600;font-size:13px}
+/* Học từ plancuoi bản điện thoại: tiêu đề to, hero có mascot, lưới lối tắt icon 3D, sheet có tay nắm + nút Lưu dính đáy, chọn bằng chip thay dropdown */
+header h1{font-size:28px}
+.card{box-shadow:0 1px 3px #18181b0a}
+.hero{position:relative;overflow:hidden}.hero .art{position:absolute;right:-6px;top:6px;width:112px;height:112px;pointer-events:none}.hero .art.s{width:60px;height:60px;right:12px;top:12px}
+.hero .top{padding-right:96px}
+.tile{background:#fff0f2}
+.qg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;padding:14px 8px}
+.qg button{border:0;background:none;font:inherit;font-size:12px;line-height:1.3;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:0}
+.qg span{width:100%;max-width:64px;aspect-ratio:1;border-radius:18px;background:#fff0f2;display:flex;align-items:center;justify-content:center}.qg img{width:78%;height:78%}
+.empty img{width:88px;height:88px;display:block;margin:0 auto 6px}
+.ph{display:flex;align-items:center;gap:12px;margin:20px 2px 6px}.ph .n{width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--line);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.ph.ok .n{background:var(--green);border-color:var(--green);color:#fff}.ph b{font-size:15px;display:block}.ph small{color:var(--mute);font-size:12px}.ph .bar{margin-top:5px;height:5px}
+#sheet form{padding-top:8px;animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.5}}
+.hdl{width:40px;height:5px;border-radius:9px;background:var(--line2);margin:0 auto 10px}
+.ft{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));display:flex;gap:8px;flex-direction:row-reverse;background:var(--card);margin:16px -20px calc(-16px - env(safe-area-inset-bottom));padding:10px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.ft .btn.w{margin-top:0;flex:1}.ft .btn.o{width:auto}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{margin:0;font-weight:500}.opts input{position:absolute;opacity:0;width:0}
+.opts span{display:inline-block;border:1px solid var(--line2);border-radius:99px;padding:8px 14px;font-size:14px;cursor:pointer}
+.opts input:checked+span{background:var(--pink);border-color:var(--red);color:var(--red);font-weight:600}.opts input:focus-visible+span{outline:2px solid var(--red)}
+.step{display:flex;gap:8px;align-items:center}.step input{text-align:center;font-weight:700;font-size:17px}.step button{width:46px;height:46px;flex:none;border:1px solid var(--line2);border-radius:12px;background:#fff;font-size:22px;cursor:pointer;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -188,13 +208,18 @@ const IC = {
   alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
 };
 const icon = (k, c = 'i') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
-const E3 = n => `https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/${encodeURIComponent(n)}/3D/${n.toLowerCase().replace(/ /g, '_')}_3d.png`;
-const tile = n => `<span class="tile"><img src="${E3(n)}" alt="" loading="lazy"></span>`;
-// Icon 3D theo tên nhóm chi phí; nhóm mới không khớp thì dùng túi tiền
-const GI = [[/pháp lý|sức khỏe/i, 'Page with curl'], [/tiệc|nhà hàng/i, 'Fork and knife with plate'], [/tân hôn|phòng/i, 'Bed'], [/dự phòng/i, 'Coin'],
-  [/dạm ngõ/i, 'Teacup without handle'], [/ảnh|quay|chụp/i, 'Camera with flash'], [/vàng|kỷ vật|nhẫn/i, 'Ring'], [/chú rể/i, 'Necktie'], [/cô dâu/i, 'Dress'],
-  [/bố mẹ/i, 'Coat'], [/ăn hỏi/i, 'Wrapped gift'], [/xe|cưới xa/i, 'Automobile']];
-const gIcon = g => (GI.find(([re]) => re.test(g)) || [, 'Money bag'])[1];
+// Ảnh 3D + mascot tải từ plancuoi.com về thư mục img/
+const IMG = n => `img/${n}.webp`;
+const tile = n => `<span class="tile"><img src="${IMG(n)}" alt="" loading="lazy"></span>`;
+const empty = (msg, m = 'sleep') => `<div class="empty"><img src="${IMG('mascot/' + m)}" alt="" loading="lazy">${msg}</div>`;
+// Icon 3D theo tên nhóm chi phí; nhóm mới không khớp thì dùng đồng xu
+const GI = [[/pháp lý|sức khỏe/i, 'board'], [/tiệc|nhà hàng/i, 'venue'], [/tân hôn|phòng/i, 'house'], [/dự phòng/i, 'coin'],
+  [/dạm ngõ/i, 'meetup'], [/ảnh|quay|chụp/i, 'studio'], [/vàng|kỷ vật|nhẫn/i, 'ring'], [/chú rể/i, 'suit'], [/cô dâu/i, 'dress'],
+  [/bố mẹ/i, 'aodai'], [/ăn hỏi/i, 'mamqua'], [/xe|cưới xa/i, 'honeymoon'], [/thiệp/i, 'invitation'], [/hoa/i, 'bouquet'], [/makeup|trang điểm/i, 'makeup']];
+const gIcon = g => (GI.find(([re]) => re.test(g)) || [, 'coin'])[1];
+// Lối tắt trang chủ: [icon, nhãn, tab, khoá S cần đặt, giá trị]
+const QG = [['todo', 'Việc cần làm', 'viec'], ['coin', 'Chi phí', 'chi'], ['guests', 'Khách mời', 'khach', 'ksub', 'Khách mời'], ['envelope', 'Sổ mừng', 'khach', 'ksub', 'Sổ mừng'],
+  ['calendar', 'Lịch trình', 'lich', 'lsub', 'Lịch trình'], ['honeymoon', 'Xe cộ', 'lich', 'lsub', 'Xe cộ'], ['house', 'Khách sạn', 'lich', 'lsub', 'Khách sạn'], ['heart', 'Ngày cưới & ngân sách']];
 const S = { tab: 'home', viec: 'Chưa xong', ben: 'Nhà trai', kf: 'Tất cả', ksub: 'Khách mời', lsub: 'Lịch trình', q: '' };
 const TABS = [['home', 'Tổng quan'], ['viec', 'Việc cần làm'], ['chi', 'Chi phí'], ['khach', 'Khách mời'], ['lich', 'Lịch trình']];
 const seg = (key, opts) => `<div class="seg">${opts.map(o => `<button data-set="${key}|${o}" class="${S[key] === o ? 'on' : ''}">${o}</button>`).join('')}</div>`;
@@ -220,20 +245,21 @@ function home() {
   const due = ck.filter(r => r.trang_thai !== 'Đã xong' && dl(r.deadline) <= now + 1).sort((a, b) => dl(a.deadline) - dl(b.deadline));
   const mung = sum(D.SoMung, r => num(r.so_tien));
   return `
-  <div class="card hero">
-    ${days === null ? `<small>Đến ngày cưới</small><div class="big">Chưa có ngày</div><button class="btn o" style="margin-top:10px" data-act="settings">Đặt ngày cưới</button>`
-      : `<small>${days >= 0 ? 'Còn' : 'Đã cưới được'}</small><div class="big">${Math.abs(days)} ngày</div><small>${new Date(wd + 'T00:00').toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' })}</small>`}
+  <div class="card hero"><img class="art" src="${IMG('mascot/' + (days === null ? 'think' : 'wave'))}" alt="">
+    <div class="top">${days === null ? `<small>Đến ngày cưới</small><div class="big">Chưa có ngày</div><button class="btn o" style="margin-top:10px" data-act="settings">Đặt ngày cưới</button>`
+      : `<small>${days >= 0 ? 'Còn' : 'Đã cưới được'}</small><div class="big">${Math.abs(days)} ngày</div><small>${new Date(wd + 'T00:00').toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' })}</small>`}</div>
     <div class="row" style="margin-top:12px"><small class="sp">Tiến độ chuẩn bị · ${done}/${ck.length} việc</small><b>${pct}%</b></div>
     <div class="bar"><i style="width:${pct}%"></i></div>
   </div>
-  <h2>${tile('Alarm clock')} Cần làm ngay <span class="sp">· ${due.length} việc</span></h2>
-  ${due.length ? due.slice(0, 6).map(viecItem).join('') + (due.length > 6 ? `<button class="btn o w" data-tab="viec">Xem tất cả</button>` : '') : `<div class="card empty">Không có việc đến hạn</div>`}
-  <h2>${tile('Money bag')} Chi phí</h2>
+  <div class="card qg">${QG.map(([ic, l, ...go]) => `<button data-go="${go.join('|')}"><span><img src="${IMG(ic)}" alt=""></span>${l}</button>`).join('')}</div>
+  <h2>${tile('calendar')} Cần làm ngay <span class="sp">· ${due.length} việc</span></h2>
+  ${due.length ? due.slice(0, 6).map(viecItem).join('') + (due.length > 6 ? `<button class="btn o w" data-tab="viec">Xem tất cả</button>` : '') : empty('Không có việc đến hạn')}
+  <h2>${tile('coin')} Chi phí</h2>
   <div class="card" data-tab="chi"><div class="grid">
     <div class="stat"><span>Dự kiến</span><b>${tr(m.dk)}</b></div><div class="stat"><span>Đã thanh toán</span><b>${tr(m.tra)}</b></div>
     <div class="stat"><span>Còn phải trả</span><b>${tr(m.con)}</b></div><div class="stat"><span>${m.budget ? 'Còn so với ngân sách' : 'Ngân sách 2 VC'}</span><b>${m.budget ? tr(m.left) : 'Chưa đặt'}</b></div>
   </div></div>
-  <h2>${tile('Love letter')} Khách mời</h2>
+  <h2>${tile('guests')} Khách mời</h2>
   <div class="card" data-tab="khach"><div class="grid">
     <div class="stat"><span>Nhà trai · mâm ${gt.per}</span><b>${gt.people} người · ${gt.tables} mâm</b></div>
     <div class="stat"><span>Nhà gái · mâm ${gg.per}</span><b>${gg.people} người · ${gg.tables} mâm</b></div>
@@ -253,16 +279,17 @@ function viec() {
   const list = D.Checklist.filter(r => (S.viec === 'Tất cả' || (S.viec === 'Chưa xong' ? r.trang_thai !== 'Đã xong' : r.trang_thai === S.viec)) && match(r));
   const groups = [...new Set(D.Checklist.map(r => r.giai_doan))];
   return chips('viec', [['Chưa xong'], ['Đang làm'], ['Đã xong'], ['Tất cả']]) + search('Tìm việc, người phụ trách…') +
-    groups.map(g => {
+    groups.map((g, i) => {
       const all = D.Checklist.filter(r => r.giai_doan === g), rows = list.filter(r => r.giai_doan === g);
-      return rows.length ? `<h3><span>${esc(g)}</span><span>${all.filter(r => r.trang_thai === 'Đã xong').length}/${all.length}</span></h3>${rows.map(viecItem).join('')}` : '';
-    }).join('') + (list.length ? '' : `<div class="empty">Không có việc nào</div>`) + fab('Checklist', { trang_thai: 'Chưa làm', uu_tien: 'Trung bình' });
+      const ok = all.filter(r => r.trang_thai === 'Đã xong').length, [name, time] = String(g).replace(/^GĐ \d+:\s*/, '').split(/\s*(?=\()/);
+      return rows.length ? `<div class="ph ${ok === all.length ? 'ok' : ''}"><span class="n">${ok === all.length ? '✓' : i + 1}</span><div class="sp"><b>${esc(name)}</b><small>${esc((time || '').replace(/[()]/g, ''))} · ${ok}/${all.length} việc</small><div class="bar"><i style="width:${Math.round(ok * 100 / all.length)}%"></i></div></div></div>${rows.map(viecItem).join('')}` : '';
+    }).join('') + (list.length ? '' : empty('Không có việc nào')) + fab('Checklist', { trang_thai: 'Chưa làm', uu_tien: 'Trung bình' });
 }
 
 function chi() {
   const m = money(), pct = m.budget ? Math.min(100, Math.round((m.vcTc || m.vcDk) * 100 / m.budget)) : 0;
   const groups = [...new Set(D.ChiPhi.map(r => r.nhom))], list = D.ChiPhi.filter(match);
-  return `<div class="card hero"><small>Tổng dự kiến toàn bộ</small><div class="big" style="font-size:32px">${tr(m.dk)}</div>
+  return `<div class="card hero"><img class="art s" src="${IMG('coin')}" alt=""><small>Tổng dự kiến toàn bộ</small><div class="big" style="font-size:32px">${tr(m.dk)}</div>
     <div class="grid" style="margin-top:10px">
       <div class="stat"><span>Thực chi</span><b>${tr(m.tc)}</b></div><div class="stat"><span>Đã thanh toán</span><b>${tr(m.tra)}</b></div>
       <div class="stat"><span>Còn phải trả</span><b>${tr(m.con)}</b></div><div class="stat"><span>Bố mẹ lo</span><b>${tr(m.bm)}</b></div>
@@ -298,14 +325,14 @@ function khach() {
       <div class="sp"><div class="t">${esc(r.ten)} <span class="m">· ${num(r.so_nguoi)} người</span></div>
       <div class="m">${esc(r.nhom)}${r.ghi_chu ? ' · ' + esc(r.ghi_chu) : ''}</div>${r.sdt ? `<div class="m">${tel(r.sdt)}</div>` : ''}</div>
       <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end">${pill('Khach', r, 'xac_nhan')}${pill('Khach', r, 'moi')}</div></div>`).join('')
-      : `<div class="empty">Chưa có khách nào</div>`) +
+      : empty('Chưa có khách nào')) +
     fab('Khach', { ben: S.ben, so_nguoi: 1, moi: 'Chưa mời', hinh_thuc: 'Mời thiệp', xac_nhan: 'Dự kiến', xe: 'Không' });
 }
 
 function soMung() {
   const by = b => sum(D.SoMung.filter(r => r.ben === b), r => num(r.so_tien));
   const list = D.SoMung.filter(match).slice().reverse();
-  return `<div class="card hero"><small>Tổng tiền mừng · ${D.SoMung.length} khoản</small><div class="big" style="font-size:32px">${vnd(sum(D.SoMung, r => num(r.so_tien)))}</div>
+  return `<div class="card hero"><img class="art s" src="${IMG('envelope')}" alt=""><small>Tổng tiền mừng · ${D.SoMung.length} khoản</small><div class="big" style="font-size:32px">${vnd(sum(D.SoMung, r => num(r.so_tien)))}</div>
     <div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:10px">${['Nhà trai', 'Nhà gái', 'Chung'].map(b => `<div class="stat"><span>${b}</span><b>${tr(by(b))}</b></div>`).join('')}</div></div>
   <form class="card" id="quickMung"><b>Ghi nhanh</b>
     <input name="ten" placeholder="Tên người mừng" required style="margin-top:8px">
@@ -313,7 +340,7 @@ function soMung() {
     <div class="qa">${[200e3, 300e3, 500e3, 1e6, 2e6].map(v => `<button type="button" class="chip" data-amt="${v}">${tr(v)}</button>`).join('')}</div>
     <button class="btn w">Ghi vào sổ</button></form>` + search('Tìm tên…') +
     (list.length ? list.map(r => `<div class="item" data-edit="SoMung|${esc(r.id)}"><div class="sp"><div class="t">${esc(r.ten)}</div><div class="m">${esc(r.ben)}${r.ghi_chu ? ' · ' + esc(r.ghi_chu) : ''}</div></div><div class="amt"><b>${vnd(r.so_tien)}</b></div></div>`).join('')
-      : `<div class="empty">Chưa ghi khoản mừng nào</div>`);
+      : empty('Chưa ghi khoản mừng nào'));
 }
 
 function lich() {
@@ -324,24 +351,25 @@ function lich() {
     KhachSan: r => `<div class="t">${esc(r.dau_cau)} · ${esc(r.muc_dich)}</div><div class="m">${esc(r.ten_dia_chi || 'Chưa chọn khách sạn')}${r.ngay ? ' · ' + esc(r.ngay) : ''}${r.so_phong ? ' · ' + esc(r.so_phong) + ' phòng' : ''}</div>${r.sdt ? `<div class="m">${tel(r.sdt)}</div>` : ''}<div class="m">${esc(r.trang_thai)}</div>`,
   }[sheet];
   const items = list.map(r => `<div class="item" data-edit="${sheet}|${esc(r.id)}"><div class="sp">${body(r)}</div></div>`).join('');
-  return seg('lsub', ['Lịch trình', 'Xe cộ', 'Khách sạn']) + search('Tìm…') + (list.length ? (sheet === 'LichTrinh' ? `<div class="tl">${items}</div>` : items) : `<div class="empty">Chưa có mục nào</div>`) + fab(sheet);
+  return seg('lsub', ['Lịch trình', 'Xe cộ', 'Khách sạn']) + search('Tìm…') + (list.length ? (sheet === 'LichTrinh' ? `<div class="tl">${items}</div>` : items) : empty('Chưa có mục nào')) + fab(sheet);
 }
 
 // ---------- Form sửa / thêm ----------
 function field([k, label, type, opts], v, sheet) {
   v = v ?? '';
-  if (type === 'sel') return `<label>${label}</label><select name="${k}">${(opts || O[k]).map(o => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+  if (type === 'sel') { const os = opts || O[k], cur = os.includes(v) ? v : os[0]; // giống <select> cũ: giá trị lạ thì lấy lựa chọn đầu
+    return `<label>${label}</label><div class="opts" role="radiogroup">${os.map(o => `<label><input type="radio" name="${k}" value="${esc(o)}" ${o === cur ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div>`; }
   if (type === 'area') return `<label>${label}</label><textarea name="${k}">${esc(v)}</textarea>`;
   if (type === 'money') return `<label>${label} <span data-fmt="${k}">${v !== '' ? vnd(v) : ''}</span></label><input name="${k}" inputmode="numeric" value="${esc(v)}" data-money>`;
-  if (type === 'num') return `<label>${label}</label><input name="${k}" type="number" inputmode="numeric" value="${esc(v)}">`;
+  if (type === 'num') return `<label>${label}</label><div class="step"><button type="button" data-step="${k}|-1" aria-label="Bớt">−</button><input name="${k}" type="number" inputmode="numeric" min="0" value="${esc(v)}"><button type="button" data-step="${k}|1" aria-label="Thêm">+</button></div>`;
   if (type === 'list') return `<label>${label}</label><input name="${k}" list="dl_${k}" value="${esc(v)}"><datalist id="dl_${k}">${[...new Set(D[sheet].map(r => r[k]).filter(Boolean))].map(o => `<option value="${esc(o)}">`).join('')}</datalist>`;
   return `<label>${label}</label><input name="${k}" ${type === 'tel' ? 'type="tel"' : ''} value="${esc(v)}">`;
 }
 function openForm(sheet, row, isNew) {
   const sh = $('#sheet');
-  sh.innerHTML = `<form><div class="row"><b class="sp sh-t">${isNew ? 'Thêm mới' : 'Sửa'}</b><button type="button" class="ib" data-close aria-label="Đóng">${icon('x')}</button></div>
+  sh.innerHTML = `<form><div class="hdl"></div><div class="row"><b class="sp sh-t">${isNew ? 'Thêm mới' : 'Sửa'}</b><button type="button" class="ib" data-close aria-label="Đóng">${icon('x')}</button></div>
     ${F[sheet].map(f => field(f, row[f[0]], sheet)).join('')}
-    <button class="btn w">Lưu</button>${isNew ? '' : `<button type="button" class="btn o w" data-del>Xoá</button>`}</form>`;
+    <div class="ft"><button class="btn w">Lưu</button>${isNew ? '' : `<button type="button" class="btn o w" data-del>Xoá</button>`}</div></form>`;
   sh.hidden = false;
   const form = sh.querySelector('form');
   form.onsubmit = e => {
@@ -357,11 +385,10 @@ function openForm(sheet, row, isNew) {
 }
 function settings() {
   const sh = $('#sheet');
-  sh.innerHTML = `<form><div class="row"><b class="sp sh-t">Cài đặt</b><button type="button" class="ib" data-close aria-label="Đóng">${icon('x')}</button></div>
+  sh.innerHTML = `<form><div class="hdl"></div><div class="row"><b class="sp sh-t">Cài đặt</b><button type="button" class="ib" data-close aria-label="Đóng">${icon('x')}</button></div>
     <label>Ngày cưới (ngày tiệc chính)</label><input type="date" name="ngay_cuoi" value="${esc(cfg('ngay_cuoi'))}">
     <label>Ngân sách 2 vợ chồng (không tính phần bố mẹ lo) <span data-fmt="ngan_sach">${cfg('ngan_sach') ? vnd(cfg('ngan_sach')) : ''}</span></label><input name="ngan_sach" inputmode="numeric" data-money value="${esc(cfg('ngan_sach'))}">
-    <div class="grid"><div><label>Người / mâm nhà trai</label><input type="number" name="mam_trai" value="${esc(cfg('mam_trai'))}"></div>
-    <div><label>Người / mâm nhà gái</label><input type="number" name="mam_gai" value="${esc(cfg('mam_gai'))}"></div></div>
+    ${field(['mam_trai', 'Người / mâm nhà trai', 'num'], cfg('mam_trai'))}${field(['mam_gai', 'Người / mâm nhà gái', 'num'], cfg('mam_gai'))}
     <button class="btn w">Lưu</button>
     <button type="button" class="btn o w" data-act="share">${icon('copy', 'i s')} Copy link cho người ấy</button>
     <p class="m" style="font-size:12px;color:var(--mute)">Link chứa mã truy cập: ai có link đều xem & sửa được, chỉ gửi riêng cho nhau.</p>
@@ -380,7 +407,7 @@ function settings() {
 }
 function setup(err) {
   $('#nav').innerHTML = '';
-  $('#app').innerHTML = `<div class="card hero" style="margin-top:20px"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Ring/3D/ring_3d.png" alt="" width="56" height="56" style="float:right"><div class="big" style="font-size:28px">Kế hoạch đám cưới</div><small>Kết nối với Google Sheets của hai bạn</small></div>
+  $('#app').innerHTML = `<div class="card hero" style="margin-top:20px"><img class="art" src="${IMG('mascot/wave')}" alt=""><div class="top" style="min-height:96px"><div class="big" style="font-size:28px">Kế hoạch đám cưới</div><small>Kết nối với Google Sheets của hai bạn</small></div></div>
   <form class="card" id="setup">${err ? `<p style="color:var(--red)">${esc(err)}</p>` : ''}
     <label>Mã truy cập</label><input name="key" required type="password" autofocus>
     <button class="btn w">Vào</button></form>`;
@@ -391,10 +418,12 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 
 // ---------- Sự kiện ----------
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-tab],[data-set],[data-cycle],[data-edit],[data-new],[data-act],[data-close],[data-amt]');
+  const el = e.target.closest('[data-tab],[data-go],[data-step],[data-set],[data-cycle],[data-edit],[data-new],[data-act],[data-close],[data-amt]');
   if (!el) { if (e.target.id === 'sheet') e.target.hidden = true; return; }
   const d = el.dataset;
   if (d.tab) { S.tab = d.tab; S.q = ''; render(); scrollTo(0, 0); }
+  else if (d.go !== undefined) { const [t, k, v] = d.go.split('|'); if (!t) return settings(); if (k) S[k] = v; S.tab = t; S.q = ''; render(); scrollTo(0, 0); }
+  else if (d.step) { const [k, n] = d.step.split('|'), i = el.form.elements[k]; i.value = Math.max(0, num(i.value) + Number(n)); }
   else if (d.set) { const [k, v] = d.set.split('|'); S[k] = v; render(); }
   else if (d.cycle) {
     e.stopPropagation();
