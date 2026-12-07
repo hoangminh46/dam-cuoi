@@ -3,67 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#d62f4b">
+<meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Đám cưới">
 <title>Kế hoạch đám cưới</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Ring/3D/ring_3d.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--red:#d62f4b;--red2:#f05a73;--pink:#fdecef;--bg:#faf6f7;--card:#fff;--ink:#22191b;--mute:#8b7d80;--line:#efe5e7;--green:#1f9d63;--amber:#d98a00;--blue:#3567d6}
+/* Token học từ plancuoi.com: nền xám lạnh, thẻ trắng viền mảnh, đỏ #cf203e, chữ zinc */
+:root{--red:#cf203e;--red-d:#a01b30;--grad:linear-gradient(135deg,#d0213d,#db2d4a);--pink:#fdeef0;--bg:#f4f4f6;--card:#fff;--ink:#18181b;--mute:#52525b;--ink3:#71717a;--line:#e4e4e7;--line2:#d4d4d8;--green:#15803d;--amber:#b45309;--blue:#2563eb}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
-header{position:sticky;top:0;z-index:5;background:rgba(250,246,247,.92);backdrop-filter:blur(10px);padding:calc(10px + env(safe-area-inset-top)) 16px 8px;display:flex;align-items:center;gap:8px}
-header h1{font-size:22px;margin:0;flex:1;font-weight:700}
-.ib{border:0;background:#fff;width:38px;height:38px;border-radius:50%;font-size:17px;box-shadow:0 1px 3px #0001;cursor:pointer}
-main{padding:4px 14px calc(96px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
-nav button{flex:1;border:0;background:none;font:inherit;font-size:11px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;cursor:pointer}
-nav button b{font-size:20px;font-weight:400;filter:grayscale(1);opacity:.7}
-nav button.on{color:var(--red);font-weight:600}nav button.on b{filter:none;opacity:1}
-.card{background:var(--card);border-radius:18px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 4px #4a1a2410}
-.hero{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff}
-.hero small{opacity:.85}.hero .big{font-size:40px;font-weight:700;line-height:1.1}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 16px 8px;display:flex;align-items:center;gap:8px;min-height:56px}
+header h1{font-size:22px;margin:0;flex:1;font-weight:800;letter-spacing:-.02em}
+.ib{border:1px solid var(--line);background:#fff;width:40px;height:40px;border-radius:50%;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.ib svg.i{width:20px;height:20px}
+main{padding:4px 16px calc(96px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;height:calc(64px + env(safe-area-inset-bottom));padding:0 4px env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:0;background:none;font:inherit;font-size:11px;font-weight:500;color:var(--ink3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+nav button.on{color:var(--red);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.hero{background:var(--grad);border:0;color:#fff;padding:20px}
+.hero small{opacity:.9}.hero .big{font-size:32px;font-weight:800;line-height:1.1;letter-spacing:-.03em}
 .row{display:flex;align-items:center;gap:10px}.sp{flex:1;min-width:0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--pink);border-radius:14px;padding:10px 12px}.stat b{display:block;font-size:18px}.stat span{font-size:12px;color:var(--mute)}
-.hero .stat{background:#ffffff26}.hero .stat span{color:#fff;opacity:.85}
-h2{font-size:16px;margin:18px 4px 6px;display:flex;align-items:center;gap:8px}h2 .sp{font-weight:400}
-h3{font-size:13px;color:var(--mute);margin:16px 4px 4px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;display:flex;justify-content:space-between}
-.bar{height:8px;background:#0000000f;border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--red);border-radius:9px}
+.stat{background:var(--bg);border-radius:14px;padding:10px 12px}.stat b{display:block;font-size:18px;font-weight:800}.stat span{font-size:12px;color:var(--mute)}
+.hero .stat{background:#ffffff26}.hero .stat span{color:#fff;opacity:.9}
+h2{font-size:18px;font-weight:800;margin:22px 2px 8px;display:flex;align-items:center;gap:10px}h2 .sp{font-weight:500;font-size:14px;color:var(--mute)}
+.tile{width:36px;height:36px;border-radius:12px;background:var(--pink);display:inline-flex;align-items:center;justify-content:center;flex:none}.tile img{width:26px;height:26px}
+h3{font-size:13px;color:var(--ink3);margin:18px 4px 6px;font-weight:600;display:flex;justify-content:space-between}
+.bar{height:8px;background:#f4f4f5;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .5s}
 .hero .bar{background:#ffffff40}.hero .bar i{background:#fff}
-.item{background:#fff;border-radius:14px;padding:11px 12px;margin:6px 0;display:flex;gap:10px;align-items:flex-start;box-shadow:0 1px 3px #4a1a240d;cursor:pointer}
-.item .t{font-weight:500}.item .m{font-size:12.5px;color:var(--mute);margin-top:2px}.item.done .t{text-decoration:line-through;color:var(--mute)}
-.amt{text-align:right;font-size:13px;white-space:nowrap}.amt b{font-size:14.5px}
-.pill{border:0;font:inherit;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;white-space:nowrap;background:#f1ecee;color:#6d5f62;cursor:pointer}
-.g{background:#e3f5ec;color:var(--green)}.a{background:#fff3dc;color:var(--amber)}.b{background:#e6edfc;color:var(--blue)}.r{background:var(--pink);color:var(--red)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chip{border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;padding:6px 12px;border-radius:99px;white-space:nowrap;cursor:pointer}
-.chip.on{background:var(--red);border-color:var(--red);color:#fff}
-.seg{display:flex;background:#efe7e9;border-radius:12px;padding:3px;margin:6px 0}.seg button{flex:1;border:0;background:none;font:inherit;font-size:14px;padding:7px;border-radius:9px;cursor:pointer}.seg button.on{background:#fff;font-weight:600;box-shadow:0 1px 3px #0002}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.item .t{font-weight:600}.item .m{font-size:13px;color:var(--mute);margin-top:2px}.item.done .t{text-decoration:line-through;color:var(--ink3)}
+.amt{text-align:right;font-size:13px;white-space:nowrap}.amt b{font-size:15px;font-weight:700}
+.pill{border:0;font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap;background:#f4f4f5;color:var(--mute);cursor:pointer}
+.g{background:#ecf7ef;color:var(--green)}.a{background:#fff7e6;color:var(--amber)}.b{background:#eaf0fe;color:var(--blue)}.r{background:var(--pink);color:var(--red-d)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line2);background:#fff;font:inherit;font-size:13px;padding:7px 14px;border-radius:99px;white-space:nowrap;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--pink);border-color:var(--red);color:var(--red);font-weight:600}
+/* Tab gạch chân như sub-nav của plancuoi */
+.seg{display:flex;border-bottom:1px solid var(--line);margin:4px 0 8px}.seg button{flex:1;border:0;background:none;font:inherit;font-size:15px;font-weight:500;color:var(--mute);padding:10px 0 12px;cursor:pointer;position:relative}
+.seg button.on{color:var(--ink);font-weight:700}.seg button.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:4px 4px 0 0;background:var(--red)}
 .dot{width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none}
-.fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:28px;box-shadow:0 6px 16px #d62f4b55;z-index:4;cursor:pointer}
-input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.fab{position:fixed;right:18px;bottom:calc(80px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:18px;border:0;background:var(--grad);color:#fff;box-shadow:0 8px 20px #cf203e40;z-index:4;cursor:pointer;display:flex;align-items:center;justify-content:center}.fab svg.i{width:26px;height:26px}
+input,select,textarea{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #cf203e1f}
 textarea{min-height:64px;resize:vertical}
-label{display:block;font-size:12.5px;color:var(--mute);margin:10px 0 4px}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin:12px 0 6px}
 .search{margin:6px 0}
-#sheet{position:fixed;inset:0;background:#0006;z-index:10;display:flex;align-items:flex-end;justify-content:center}
+#sheet{position:fixed;inset:0;background:#18181b80;z-index:10;display:flex;align-items:flex-end;justify-content:center}
 #sheet[hidden]{display:none}
-#sheet form{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
-.btn{border:0;font:inherit;font-weight:600;padding:12px 16px;border-radius:14px;background:var(--red);color:#fff;cursor:pointer}.btn.o{background:#fff;color:var(--red);border:1px solid var(--line)}.btn.w{width:100%;margin-top:8px}
-.qa{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#22191bee;color:#fff;padding:9px 16px;border-radius:12px;font-size:13.5px;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90vw}
+#sheet form{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 20px calc(16px + env(safe-area-inset-bottom))}
+.btn{border:0;font:inherit;font-weight:600;padding:13px 18px;border-radius:12px;background:var(--grad);color:#fff;cursor:pointer}.btn.o{background:#fff;color:var(--ink);border:1px solid var(--line2)}.btn.w{width:100%;margin-top:10px}
+.hero .btn.o{border:0;color:var(--red)}
+.qa{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#18181bee;color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90vw}
 #toast.show{opacity:1}
-.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.empty{text-align:center;color:var(--mute);padding:28px 10px;border:1px dashed var(--line2);border-radius:16px;background:transparent}
+.card.empty{background:transparent}
 a.tel{color:var(--blue);text-decoration:none}
 .tl{border-left:2px solid var(--pink);margin-left:6px;padding-left:12px}
-.tl .item{position:relative}.tl .item:before{content:"";position:absolute;left:-19px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--bg)}
+.tl .item{position:relative}.tl .item:before{content:"";position:absolute;left:-20px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--bg)}
+svg.i.s{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.btn svg.i.s{width:16px;height:16px;vertical-align:-3px}
+.sh-t{font-size:20px;font-weight:800;letter-spacing:-.02em}
+#sheet form .ib{border:0;background:transparent}
+input[type=search]{padding-left:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 14px center/18px}
+.btn.o{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.gh{align-items:center;font-size:15px;font-weight:700;color:var(--ink);margin-top:22px}.gh>span:last-child{color:var(--mute);font-weight:600;font-size:13px}
 </style>
 </head>
 <body>
-<header><h1 id="ttl">Đám cưới</h1><button class="ib" data-act="reload" title="Tải lại">⟳</button><button class="ib" data-act="settings" title="Cài đặt">⚙︎</button></header>
+<header><h1 id="ttl">Đám cưới</h1><button class="ib" data-act="reload" title="Tải lại" aria-label="Tải lại"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button><button class="ib" data-act="settings" title="Cài đặt" aria-label="Cài đặt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></header>
 <main id="app"></main>
 <nav id="nav"></nav>
 <div id="sheet" hidden></div>
@@ -157,19 +172,42 @@ function guests(ben) {
 }
 
 // ---------- Giao diện ----------
+// Icon nét: Lucide (ISC) như plancuoi dùng. Icon 3D: Microsoft Fluent Emoji (MIT), không dùng ảnh/mascot của plancuoi
+const IC = {
+  home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  viec: '<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+  chi: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+  khach: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  lich: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+};
+const icon = (k, c = 'i') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const E3 = n => `https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/${encodeURIComponent(n)}/3D/${n.toLowerCase().replace(/ /g, '_')}_3d.png`;
+const tile = n => `<span class="tile"><img src="${E3(n)}" alt="" loading="lazy"></span>`;
+// Icon 3D theo tên nhóm chi phí; nhóm mới không khớp thì dùng túi tiền
+const GI = [[/pháp lý|sức khỏe/i, 'Page with curl'], [/tiệc|nhà hàng/i, 'Fork and knife with plate'], [/tân hôn|phòng/i, 'Bed'], [/dự phòng/i, 'Coin'],
+  [/dạm ngõ/i, 'Teacup without handle'], [/ảnh|quay|chụp/i, 'Camera with flash'], [/vàng|kỷ vật|nhẫn/i, 'Ring'], [/chú rể/i, 'Necktie'], [/cô dâu/i, 'Dress'],
+  [/bố mẹ/i, 'Coat'], [/ăn hỏi/i, 'Wrapped gift'], [/xe|cưới xa/i, 'Automobile']];
+const gIcon = g => (GI.find(([re]) => re.test(g)) || [, 'Money bag'])[1];
 const S = { tab: 'home', viec: 'Chưa xong', ben: 'Nhà trai', kf: 'Tất cả', ksub: 'Khách mời', lsub: 'Lịch trình', q: '' };
-const TABS = [['home', '🏠', 'Tổng quan'], ['viec', '✅', 'Việc cần làm'], ['chi', '💰', 'Chi phí'], ['khach', '👥', 'Khách mời'], ['lich', '🗓️', 'Lịch trình']];
+const TABS = [['home', 'Tổng quan'], ['viec', 'Việc cần làm'], ['chi', 'Chi phí'], ['khach', 'Khách mời'], ['lich', 'Lịch trình']];
 const seg = (key, opts) => `<div class="seg">${opts.map(o => `<button data-set="${key}|${o}" class="${S[key] === o ? 'on' : ''}">${o}</button>`).join('')}</div>`;
 const chips = (key, opts) => `<div class="chips">${opts.map(([v, l]) => `<button class="chip ${S[key] === v ? 'on' : ''}" data-set="${key}|${v}">${l ?? v}</button>`).join('')}</div>`;
 const search = ph => `<input class="search" type="search" placeholder="${ph}" value="${esc(S.q)}" data-q>`;
 const match = r => !S.q || Object.values(r).join(' ').toLowerCase().includes(S.q.toLowerCase());
-const fab = (sheet, def = {}) => `<button class="fab" data-new="${sheet}" data-def='${esc(JSON.stringify(def))}'>+</button>`;
-const tel = s => s ? `<a class="tel" href="tel:${esc(String(s).replace(/[^\d+]/g, ''))}" onclick="event.stopPropagation()">📞 ${esc(s)}</a>` : '';
+const fab = (sheet, def = {}) => `<button class="fab" data-new="${sheet}" data-def='${esc(JSON.stringify(def))}' aria-label="Thêm mới">${icon('plus')}</button>`;
+const tel = s => s ? `<a class="tel" href="tel:${esc(String(s).replace(/[^\d+]/g, ''))}" onclick="event.stopPropagation()">${icon('phone', 'i s')}${esc(s)}</a>` : '';
 
 function render() {
   if (!D) return;
-  $('#nav').innerHTML = TABS.map(([k, i, l]) => `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}"><b>${i}</b>${l}</button>`).join('');
-  $('#ttl').textContent = TABS.find(t => t[0] === S.tab)[2];
+  $('#nav').innerHTML = TABS.map(([k, l]) => `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${icon(k)}${l}</button>`).join('');
+  $('#ttl').textContent = TABS.find(t => t[0] === S.tab)[1];
   const focus = document.activeElement?.hasAttribute('data-q');
   $('#app').innerHTML = { home, viec, chi, khach, lich }[S.tab]();
   if (focus) { const i = $('[data-q]'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
@@ -188,14 +226,14 @@ function home() {
     <div class="row" style="margin-top:12px"><small class="sp">Tiến độ chuẩn bị · ${done}/${ck.length} việc</small><b>${pct}%</b></div>
     <div class="bar"><i style="width:${pct}%"></i></div>
   </div>
-  <h2>⏰ Cần làm ngay <span class="sp">· ${due.length} việc</span></h2>
-  ${due.length ? due.slice(0, 6).map(viecItem).join('') + (due.length > 6 ? `<button class="btn o w" data-tab="viec">Xem tất cả</button>` : '') : `<div class="card empty">Không có việc đến hạn 🎉</div>`}
-  <h2>💰 Chi phí</h2>
+  <h2>${tile('Alarm clock')} Cần làm ngay <span class="sp">· ${due.length} việc</span></h2>
+  ${due.length ? due.slice(0, 6).map(viecItem).join('') + (due.length > 6 ? `<button class="btn o w" data-tab="viec">Xem tất cả</button>` : '') : `<div class="card empty">Không có việc đến hạn</div>`}
+  <h2>${tile('Money bag')} Chi phí</h2>
   <div class="card" data-tab="chi"><div class="grid">
     <div class="stat"><span>Dự kiến</span><b>${tr(m.dk)}</b></div><div class="stat"><span>Đã thanh toán</span><b>${tr(m.tra)}</b></div>
     <div class="stat"><span>Còn phải trả</span><b>${tr(m.con)}</b></div><div class="stat"><span>${m.budget ? 'Còn so với ngân sách' : 'Ngân sách 2 VC'}</span><b>${m.budget ? tr(m.left) : 'Chưa đặt'}</b></div>
   </div></div>
-  <h2>👥 Khách mời</h2>
+  <h2>${tile('Love letter')} Khách mời</h2>
   <div class="card" data-tab="khach"><div class="grid">
     <div class="stat"><span>Nhà trai · mâm ${gt.per}</span><b>${gt.people} người · ${gt.tables} mâm</b></div>
     <div class="stat"><span>Nhà gái · mâm ${gg.per}</span><b>${gg.people} người · ${gg.tables} mâm</b></div>
@@ -234,7 +272,7 @@ function chi() {
   </div>` + search('Tìm khoản chi, vendor…') +
     groups.map(g => {
       const rows = list.filter(r => r.nhom === g), all = D.ChiPhi.filter(r => r.nhom === g);
-      return rows.length ? `<h3><span>${esc(g)}</span><span>${tr(sum(all, r => num(r.thuc_chi) || num(r.du_kien)))}</span></h3>` + rows.map(r => `
+      return rows.length ? `<h3 class="gh"><span class="row">${tile(gIcon(g))}<span>${esc(g)}</span></span><span>${tr(sum(all, r => num(r.thuc_chi) || num(r.du_kien)))}</span></h3>` + rows.map(r => `
       <div class="item" data-edit="ChiPhi|${esc(r.id)}"><div class="sp"><div class="t">${esc(r.hang_muc)}</div>
         <div class="m">${esc(r.moc_chi)}${r.vendor ? ' · ' + esc(r.vendor) : ''}${!num(r.du_kien) && !num(r.thuc_chi) && r.ghi_chu ? ' · ' + esc(r.ghi_chu) : ''}</div>
         <div style="margin-top:6px">${pill('ChiPhi', r, 'ben_chi')}</div></div>
@@ -281,7 +319,7 @@ function soMung() {
 function lich() {
   const sub = S.lsub, sheet = { 'Lịch trình': 'LichTrinh', 'Xe cộ': 'XeCo', 'Khách sạn': 'KhachSan' }[sub], list = D[sheet].filter(match);
   const body = {
-    LichTrinh: r => `<div class="t">${esc(r.ngay)} · ${esc(r.gio)}</div><div>${esc(r.hoat_dong)}</div><div class="m">📍 ${esc(r.dia_diem)} · 👤 ${esc(r.phu_trach)}</div>${r.ghi_chu ? `<div class="m">⚠️ ${esc(r.ghi_chu)}</div>` : ''}${r.sdt ? `<div class="m">${tel(r.sdt)}</div>` : ''}`,
+    LichTrinh: r => `<div class="t">${esc(r.ngay)} · ${esc(r.gio)}</div><div>${esc(r.hoat_dong)}</div><div class="m">${icon('pin', 'i s')}${esc(r.dia_diem)} · ${icon('user', 'i s')}${esc(r.phu_trach)}</div>${r.ghi_chu ? `<div class="m" style="color:var(--amber)">${icon('alert', 'i s')}${esc(r.ghi_chu)}</div>` : ''}${r.sdt ? `<div class="m">${tel(r.sdt)}</div>` : ''}`,
     XeCo: r => `<div class="t">${esc(r.loai_xe)}</div><div class="m">${esc(r.tuyen)}${r.bien_so ? ' · ' + esc(r.bien_so) : ''}</div><div class="m">${esc(r.nha_xe || 'Chưa có nhà xe')}${r.truong_xe ? ' · trưởng xe ' + esc(r.truong_xe) : ''}</div>${r.sdt ? `<div class="m">${tel(r.sdt)}</div>` : ''}<div style="margin-top:5px"><span class="pill ${/chưa/i.test(r.trang_thai) ? '' : 'g'}">${esc(r.trang_thai || '—')}</span></div>`,
     KhachSan: r => `<div class="t">${esc(r.dau_cau)} · ${esc(r.muc_dich)}</div><div class="m">${esc(r.ten_dia_chi || 'Chưa chọn khách sạn')}${r.ngay ? ' · ' + esc(r.ngay) : ''}${r.so_phong ? ' · ' + esc(r.so_phong) + ' phòng' : ''}</div>${r.sdt ? `<div class="m">${tel(r.sdt)}</div>` : ''}<div class="m">${esc(r.trang_thai)}</div>`,
   }[sheet];
@@ -301,7 +339,7 @@ function field([k, label, type, opts], v, sheet) {
 }
 function openForm(sheet, row, isNew) {
   const sh = $('#sheet');
-  sh.innerHTML = `<form><div class="row"><b class="sp" style="font-size:17px">${isNew ? 'Thêm mới' : 'Sửa'}</b><button type="button" class="ib" data-close>✕</button></div>
+  sh.innerHTML = `<form><div class="row"><b class="sp sh-t">${isNew ? 'Thêm mới' : 'Sửa'}</b><button type="button" class="ib" data-close aria-label="Đóng">${icon('x')}</button></div>
     ${F[sheet].map(f => field(f, row[f[0]], sheet)).join('')}
     <button class="btn w">Lưu</button>${isNew ? '' : `<button type="button" class="btn o w" data-del>Xoá</button>`}</form>`;
   sh.hidden = false;
@@ -319,13 +357,13 @@ function openForm(sheet, row, isNew) {
 }
 function settings() {
   const sh = $('#sheet');
-  sh.innerHTML = `<form><div class="row"><b class="sp" style="font-size:17px">Cài đặt</b><button type="button" class="ib" data-close>✕</button></div>
+  sh.innerHTML = `<form><div class="row"><b class="sp sh-t">Cài đặt</b><button type="button" class="ib" data-close aria-label="Đóng">${icon('x')}</button></div>
     <label>Ngày cưới (ngày tiệc chính)</label><input type="date" name="ngay_cuoi" value="${esc(cfg('ngay_cuoi'))}">
     <label>Ngân sách 2 vợ chồng (không tính phần bố mẹ lo) <span data-fmt="ngan_sach">${cfg('ngan_sach') ? vnd(cfg('ngan_sach')) : ''}</span></label><input name="ngan_sach" inputmode="numeric" data-money value="${esc(cfg('ngan_sach'))}">
     <div class="grid"><div><label>Người / mâm nhà trai</label><input type="number" name="mam_trai" value="${esc(cfg('mam_trai'))}"></div>
     <div><label>Người / mâm nhà gái</label><input type="number" name="mam_gai" value="${esc(cfg('mam_gai'))}"></div></div>
     <button class="btn w">Lưu</button>
-    <button type="button" class="btn o w" data-act="share">📋 Copy link cho người ấy</button>
+    <button type="button" class="btn o w" data-act="share">${icon('copy', 'i s')} Copy link cho người ấy</button>
     <p class="m" style="font-size:12px;color:var(--mute)">Link chứa mã truy cập: ai có link đều xem & sửa được, chỉ gửi riêng cho nhau.</p>
     <button type="button" class="btn o w" data-act="logout">Ngắt kết nối máy này</button></form>`;
   sh.hidden = false;
@@ -342,7 +380,7 @@ function settings() {
 }
 function setup(err) {
   $('#nav').innerHTML = '';
-  $('#app').innerHTML = `<div class="card hero" style="margin-top:20px"><div class="big" style="font-size:28px">💍 Kế hoạch đám cưới</div><small>Kết nối với Google Sheets của hai bạn</small></div>
+  $('#app').innerHTML = `<div class="card hero" style="margin-top:20px"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Ring/3D/ring_3d.png" alt="" width="56" height="56" style="float:right"><div class="big" style="font-size:28px">Kế hoạch đám cưới</div><small>Kết nối với Google Sheets của hai bạn</small></div>
   <form class="card" id="setup">${err ? `<p style="color:var(--red)">${esc(err)}</p>` : ''}
     <label>Mã truy cập</label><input name="key" required type="password" autofocus>
     <button class="btn w">Vào</button></form>`;
