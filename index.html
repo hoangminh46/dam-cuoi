@@ -102,7 +102,7 @@ h3{font-size:13px;color:var(--ink3);margin:18px 4px 6px;font-weight:600;display:
 .pillbar button{flex:1;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--mute);padding:8px 10px;border-radius:11px;cursor:pointer;transition:.15s;white-space:nowrap}
 .pillbar button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(76,38,34,.08)}
 .dot{width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none}
-.fab{position:fixed;right:18px;bottom:calc(80px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:18px;border:0;background:var(--grad);color:#fff;box-shadow:0 12px 24px -8px rgba(158,27,55,.48),inset 0 1px 0 rgba(255,255,255,.22);z-index:4;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .16s cubic-bezier(.34,1.56,.64,1)}.fab:active{transform:scale(.93)}.fab svg.i{width:26px;height:26px}
+.fab{position:fixed;right:18px;bottom:calc(80px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:18px;border:0;background:var(--grad);color:#fff;box-shadow:0 12px 24px -8px rgba(158,27,55,.48),inset 0 1px 0 rgba(255,255,255,.22);z-index:5;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .16s cubic-bezier(.34,1.56,.64,1)}.fab:active{transform:scale(.93)}.fab svg.i{width:26px;height:26px}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink);outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #be26461f}
 textarea{min-height:68px;resize:vertical}
@@ -298,7 +298,7 @@ a.vlink{color:var(--blue);text-decoration:none;font-weight:600;display:inline-fl
 @media (max-width:380px){.seg button{font-size:13.5px;padding:10px 7px 12px}}
 /* Màn hình chào mở khóa — Thiệp cưới Warm Pearl & Champagne Gold */
 body.gate{background:radial-gradient(ellipse 85% 55% at 50% -10%,#f9e7ea 0%,transparent 65%),radial-gradient(ellipse 70% 50% at 100% 100%,#f3e5d4 0%,transparent 62%),linear-gradient(180deg,#fcf9f4 0%,#f7f1e8 100%);min-height:100dvh;overflow-x:hidden}
-body.gate header,body.gate nav{display:none}
+body.gate header,body.gate nav,body.gate #fabSlot{display:none}
 body.gate main{width:100%;min-height:100dvh;max-width:420px;padding:calc(18px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
 .gt-grain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .gt-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
@@ -915,7 +915,7 @@ body.ins-pad main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 @media (max-width:360px){.hm-mem-pills{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* ===== Nâng cấp hiệu ứng, tương tác & cảm giác app native ===== */
 /* 1. Chuyển cảnh tab, điều hướng & đóng/mở mượt */
-#app.view-in{animation:viewIn .26s cubic-bezier(.22,1,.36,1) both}
+#app.view-in{animation:viewIn .26s cubic-bezier(.22,1,.36,1) backwards}
 @keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 nav button.on svg.i{animation:navPop .32s cubic-bezier(.34,1.56,.64,1)}
 @keyframes navPop{0%{transform:scale(.82) translateY(2px)}60%{transform:scale(1.14) translateY(-1.5px)}100%{transform:none}}
@@ -1014,6 +1014,7 @@ nav button.on svg.i{animation:navPop .32s cubic-bezier(.34,1.56,.64,1)}
 <body>
 <header><h1 id="ttl">Đám cưới</h1><span id="sync"></span><button class="ib ib-heart" data-tab="kyniem" id="hdrHeart" title="Kỷ niệm & Gu cưới" aria-label="Kỷ niệm & Gu cưới"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span class="ib-dot" id="hdrHeartDot" hidden></span></button><button class="ib" data-act="reload" title="Tải lại" aria-label="Tải lại"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button><button class="ib" data-act="settings" title="Cài đặt" aria-label="Cài đặt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></header>
 <main id="app"></main>
+<div id="fabSlot"></div>
 <nav id="nav"></nav>
 <div id="sheet" hidden></div>
 <div id="picker" hidden></div>
@@ -1235,6 +1236,34 @@ function groupOrderKey(label, fallback) {
 function sortOrderedGroups(groups, fallback = '') {
   return [...groups].sort((a, b) => {
     const ka = groupOrderKey(a, fallback), kb = groupOrderKey(b, fallback);
+    return ka === kb ? 0 : ka - kb;
+  });
+}
+// Khóa sắp xếp theo mốc thời gian: ngày cụ thể (YYYYMMDD) -> chỉ có tháng (YYYYMM32) -> chưa có hạn (Infinity)
+function deadlineSortKey(s) {
+  const dk = dayKey(s);
+  if (dk) return Number(dk.replace(/-/g, ''));
+  const mIdx = dl(s);
+  if (!Number.isFinite(mIdx)) return Infinity;
+  return Math.floor(mIdx / 12) * 10000 + ((mIdx % 12) + 1) * 100 + 32;
+}
+function sortByDeadline(rows, field = 'deadline') {
+  return [...rows].sort((a, b) => {
+    const ka = deadlineSortKey(a[field]), kb = deadlineSortKey(b[field]);
+    return ka === kb ? 0 : ka - kb;
+  });
+}
+// Sắp xếp nhóm/chip theo danh sách thứ tự chuẩn; mục tự thêm xếp sau danh sách chuẩn, fallback/'Khác' luôn nằm cuối
+function sortByPreferredOrder(items, preferred = [], fallback = '') {
+  const last = new Set([fallback, 'Khác'].filter(Boolean));
+  const core = preferred.filter(x => !last.has(x));
+  const rank = x => {
+    if (!x || last.has(x)) return Infinity;
+    const i = core.indexOf(x);
+    return i >= 0 ? i : Number.MAX_SAFE_INTEGER;
+  };
+  return [...items].sort((a, b) => {
+    const ka = rank(a), kb = rank(b);
     return ka === kb ? 0 : ka - kb;
   });
 }
@@ -1616,10 +1645,18 @@ function render(listOnly = false) {
   $('#ttl').textContent = S.tab === 'kyniem' ? 'Kỷ niệm & Gu cưới' : (TABS.find(t => t[0] === S.tab)?.[1] || 'Đám cưới');
   const app = $('#app');
   app.innerHTML = { home, viec, chi, khach, lich, kyniem }[S.tab]();
+  // Đưa nút .fab ra ngoài #app để animation transform trên #app không làm mất position:fixed
+  const fabSlot = $('#fabSlot');
+  if (fabSlot) {
+    fabSlot.innerHTML = '';
+    app.querySelectorAll('.fab').forEach(el => fabSlot.appendChild(el));
+  }
   if (viewChanged && !prefersReduced()) {
     app.classList.remove('view-in');
     void app.offsetWidth;
     app.classList.add('view-in');
+    const clearViewIn = e => { if (e.target === app && e.animationName === 'viewIn') { app.classList.remove('view-in'); app.removeEventListener('animationend', clearViewIn); } };
+    app.addEventListener('animationend', clearViewIn);
   }
   if (S.tab === 'home') {
     const hcv = $('#hdAmbient');
@@ -1669,7 +1706,7 @@ function home() {
   const days = wdDate ? Math.ceil((wdDate - new Date().setHours(0, 0, 0, 0)) / 864e5) : null;
   const ms = weddingMilestone(days);
   const m = money(), gt = guests('Nhà trai'), gg = guests('Nhà gái'), now = nowIdx();
-  const due = ck.filter(r => r.trang_thai !== 'Đã xong' && (isLate(r.deadline) || dl(r.deadline) <= now + 1)).sort((a, b) => dl(a.deadline) - dl(b.deadline));
+  const due = sortByDeadline(ck.filter(r => r.trang_thai !== 'Đã xong' && (isLate(r.deadline) || dl(r.deadline) <= now + 1)));
   const lateN = due.filter(r => isLate(r.deadline)).length;
   const mung = sum(D.SoMung, r => num(r.so_tien));
 
@@ -1873,7 +1910,7 @@ function viecList() {
   const list = D.Checklist.filter(r => vpMatch(r) && (S.viec === 'Tất cả' || (S.viec === 'Chưa xong' ? r.trang_thai !== 'Đã xong' : r.trang_thai === S.viec)) && match(r));
   const groups = sortOrderedGroups([...new Set(D.Checklist.map(r => r.giai_doan || 'Chưa phân giai đoạn'))], 'Chưa phân giai đoạn');
   return groups.map((g, i) => {
-    const all = D.Checklist.filter(r => (r.giai_doan || 'Chưa phân giai đoạn') === g), rows = list.filter(r => (r.giai_doan || 'Chưa phân giai đoạn') === g);
+    const all = D.Checklist.filter(r => (r.giai_doan || 'Chưa phân giai đoạn') === g), rows = sortByDeadline(list.filter(r => (r.giai_doan || 'Chưa phân giai đoạn') === g));
     if (!rows.length) return '';
     const ok = all.filter(r => r.trang_thai === 'Đã xong').length, [name, time] = String(g).replace(/^GĐ \d+:\s*/, '').split(/\s*(?=\()/);
     const folded = !S.q && S.foldV.has(g);
@@ -1933,7 +1970,7 @@ function chiItem(r) {
 function chiList() {
   const groups = sortOrderedGroups([...new Set(D.ChiPhi.map(r => r.nhom || 'Chưa phân nhóm'))], 'Chưa phân nhóm'), list = D.ChiPhi.filter(r => chiMatch(r) && match(r));
   return groups.map(g => {
-    const rows = list.filter(r => (r.nhom || 'Chưa phân nhóm') === g);
+    const rows = sortByDeadline(list.filter(r => (r.nhom || 'Chưa phân nhóm') === g), 'moc_chi');
     if (!rows.length) return '';
     const folded = !S.q && S.foldC.has(g);
     const openCls = FX.justOpenGrp === 'C|' + g ? 'grp-open' : '';
@@ -2078,7 +2115,7 @@ function vendorList() {
   const list = D.Vendor.filter(r => vendorMatch(r) && match(r));
   if (!list.length) return empty(D.Vendor.length ? 'Không có mẫu nào khớp bộ lọc' : 'Chưa lưu quán hay ảnh mẫu nào.<br>Bấm nút <b>+</b> để lưu tiệm hoa, váy cưới, studio… hai vợ chồng cùng xem nhé!', 'wave');
   if (S.vmode === 'board') return `<div class="mb-grid">${list.map(vendorBoardCard).join('')}</div>`;
-  const groups = [...new Set(list.map(r => r.hang_muc || 'Khác'))];
+  const groups = sortByPreferredOrder([...new Set(list.map(r => r.hang_muc || 'Khác'))], DEF_OPTS['Vendor.hang_muc'], 'Khác');
   return groups.map(g => {
     const rows = list.filter(r => (r.hang_muc || 'Khác') === g);
     const folded = !S.q && S.foldVd.has(g);
@@ -2095,8 +2132,8 @@ function vendorView() {
   const bothN = all.filter(r => voteOf(r.id).both).length;
   const lookN = all.filter(r => ['Đang ngắm', 'Đã hỏi giá', ''].includes(r.trang_thai || '')).length;
   const imgN = sum(all, r => parseImgs(r.anh).length);
-  const cats = [...new Set(all.map(r => r.hang_muc).filter(Boolean))];
-  const areas = [...new Set(all.map(r => r.khu_vuc).filter(Boolean))];
+  const cats = sortByPreferredOrder([...new Set(all.map(r => r.hang_muc).filter(Boolean))], DEF_OPTS['Vendor.hang_muc'], 'Khác');
+  const areas = sortByPreferredOrder([...new Set(all.map(r => r.khu_vuc).filter(Boolean))], DEF_OPTS['Vendor.khu_vuc']);
   const cntSt = v => all.filter(r => r.trang_thai === v).length;
   const chipOpts = [
     ['Tất cả', `Tất cả (${all.length})`],
@@ -2241,7 +2278,7 @@ function khachList() {
   const g = guests(S.ben);
   const list = g.rows.filter(r => khachMatch(r) && match(r));
   if (!list.length) return empty('Chưa có khách nào');
-  const groups = [...new Set(list.map(r => r.nhom || 'Chưa phân nhóm'))];
+  const groups = sortByPreferredOrder([...new Set(list.map(r => r.nhom || 'Chưa phân nhóm'))], DEF_OPTS['Khach.nhom'], 'Chưa phân nhóm');
   return groups.map(nhom => {
     const rows = list.filter(r => (r.nhom || 'Chưa phân nhóm') === nhom);
     const ppl = sum(rows.filter(r => r.xac_nhan !== 'Không đi'), r => num(r.so_nguoi));
@@ -2318,9 +2355,17 @@ function soMung() {
 
 const dayGroup = s => String(s || 'Chưa xếp ngày').replace(/\s*\(.*?\)\s*/g, '').trim() || 'Khác';
 const dayPeriod = s => (/\(([^)]+)\)/.exec(String(s || '')) || [])[1] || '';
+const ltPeriodMin = s => {
+  const p = dayPeriod(s).toLowerCase();
+  if (/sáng/.test(p)) return 660;
+  if (/trưa/.test(p)) return 720;
+  if (/chiều/.test(p)) return 960;
+  if (/tối|đêm/.test(p)) return 1260;
+  return 9999;
+};
 const ltKey = r => {
   const dm = /(\d+)/.exec(r.ngay || ''), tm = /(\d{1,2}):(\d{2})/.exec(r.gio || '');
-  return [dm ? Number(dm[1]) : 999, tm ? Number(tm[1]) * 60 + Number(tm[2]) : 9999];
+  return [dm ? Number(dm[1]) : 999, tm ? Number(tm[1]) * 60 + Number(tm[2]) : ltPeriodMin(r.ngay)];
 };
 function xeState(r) {
   const st = String(r.trang_thai || '').trim();
@@ -2445,7 +2490,7 @@ function xeCoView() {
 const ksMatch = r => S.ksf === 'Tất cả' ? true
   : S.ksf === 'Chưa đặt' ? ['todo', 'urgent'].includes(ksState(r))
   : S.ksf === 'Đã đặt' ? ['ok', 'dep'].includes(ksState(r))
-  : (r.dau_cau || 'Khác') === S.ksf;
+  : (r.dau_cau || 'Chưa phân đầu cầu') === S.ksf;
 function ksItem(r) {
   const st = ksState(r), raw = String(r.trang_thai || '').trim();
   const sCls = st === 'ok' ? 's-ok' : st === 'dep' ? 's-dep' : st === 'urgent' ? 's-red' : '';
@@ -2472,7 +2517,7 @@ function ksItem(r) {
 function ksList() {
   const list = D.KhachSan.filter(r => ksMatch(r) && match(r));
   if (!list.length) return empty('Chưa có khách sạn nào phù hợp');
-  const groups = [...new Set(list.map(r => r.dau_cau || 'Chưa phân đầu cầu'))];
+  const groups = sortByPreferredOrder([...new Set(list.map(r => r.dau_cau || 'Chưa phân đầu cầu'))], DEF_OPTS['KhachSan.dau_cau'], 'Chưa phân đầu cầu');
   return groups.map(dc => {
     const rows = list.filter(r => (r.dau_cau || 'Chưa phân đầu cầu') === dc);
     const rooms = sum(rows, ksRooms);
@@ -2483,7 +2528,7 @@ function ksList() {
 }
 function khachSanView() {
   const all = D.KhachSan;
-  const dauCaus = [...new Set(all.map(r => r.dau_cau || 'Khác'))];
+  const dauCaus = sortByPreferredOrder([...new Set(all.map(r => r.dau_cau || 'Chưa phân đầu cầu'))], DEF_OPTS['KhachSan.dau_cau'], 'Chưa phân đầu cầu');
   if (!['Tất cả', 'Chưa đặt', 'Đã đặt', ...dauCaus].includes(S.ksf)) S.ksf = 'Tất cả';
   const bookedN = all.filter(r => ['ok', 'dep'].includes(ksState(r))).length;
   const todoN = all.length - bookedN;
@@ -2492,7 +2537,7 @@ function khachSanView() {
   const cols = Math.min(Math.max(dauCaus.length, 2), 3);
   const dcStats = dauCaus.length
     ? `<div class="grid" style="grid-template-columns:repeat(${cols},1fr);margin-top:10px">${dauCaus.map(dc => {
-      const rs = all.filter(r => (r.dau_cau || 'Khác') === dc), rm = sum(rs, ksRooms);
+      const rs = all.filter(r => (r.dau_cau || 'Chưa phân đầu cầu') === dc), rm = sum(rs, ksRooms);
       return `<div class="stat tap ${S.ksf === dc ? 'on' : ''}" data-tset="ksf|${esc(dc)}"><span>${esc(dc)}</span><b>${rs.length} đoàn${rm ? ` · ${rm}p` : ''}</b></div>`;
     }).join('')}</div>`
     : '';
@@ -2501,7 +2546,7 @@ function khachSanView() {
     <div class="big" style="font-size:30px">${bookedN}<span style="font-size:20px;opacity:.82">/${all.length}</span> <span style="font-size:15px;font-weight:600;opacity:.92">đoàn đã đặt${totalRooms ? ` · ${totalRooms} phòng` : ''}</span></div>
     <div class="bar"><i style="width:${pct}%"></i></div>
     ${dcStats}</div>` +
-    chips('ksf', [['Tất cả', `Tất cả (${all.length})`], ...dauCaus.map(dc => [dc, `${dc} (${all.filter(r => (r.dau_cau || 'Khác') === dc).length})`]), ['Chưa đặt', `Chưa đặt (${todoN})`], ...(bookedN ? [['Đã đặt', `Đã đặt (${bookedN})`]] : [])]) +
+    chips('ksf', [['Tất cả', `Tất cả (${all.length})`], ...dauCaus.map(dc => [dc, `${dc} (${all.filter(r => (r.dau_cau || 'Chưa phân đầu cầu') === dc).length})`]), ['Chưa đặt', `Chưa đặt (${todoN})`], ...(bookedN ? [['Đã đặt', `Đã đặt (${bookedN})`]] : [])]) +
     search('Tìm đầu cầu, khách sạn, ghi chú…') +
     `<div id="list">${ksList()}</div>` +
     fab('KhachSan', !['Tất cả', 'Chưa đặt', 'Đã đặt'].includes(S.ksf) ? { dau_cau: S.ksf } : {});
@@ -2657,7 +2702,7 @@ function diaryList() {
 }
 function diaryView() {
   const all = getDiary(), imgN = sum(all, r => parseImgs(r.anh).length);
-  const mocs = [...new Set(all.map(r => r.moc).filter(Boolean))];
+  const mocs = sortByPreferredOrder([...new Set(all.map(r => r.moc).filter(Boolean))], DIARY_MOCS);
   if (S.df !== 'Tất cả' && !mocs.includes(S.df)) S.df = 'Tất cả';
   return `<div class="card hero compact"><img class="art s" src="${IMG('heart')}" alt="">
     <small>Nhật ký chuẩn bị cưới</small>
@@ -5632,10 +5677,14 @@ function openDatePicker({ mode, key, title, value, btn, onPick }) {
 function openPicker(sheet, key, title, btn) {
   const cur = btn.previousElementSibling.value;
   const defs = DEF_OPTS[sheet + '.' + key] || [];
-  let vals = [...new Set([...D[sheet].map(r => r[key]).filter(Boolean), ...defs])];
+  let vals = [...new Set([...defs, ...D[sheet].map(r => r[key]).filter(Boolean)])];
   if (cur && !vals.includes(cur)) vals = [cur, ...vals];
   if ((sheet === 'Checklist' && key === 'giai_doan') || (sheet === 'ChiPhi' && key === 'nhom')) {
     vals = sortOrderedGroups(vals);
+  } else if (sheet === 'LichTrinh' && key === 'ngay') {
+    vals = [...vals].sort((a, b) => { const [ad, ap] = ltKey({ ngay: a }), [bd, bp] = ltKey({ ngay: b }); return ad - bd || ap - bp; });
+  } else if (defs.length) {
+    vals = sortByPreferredOrder(vals, defs);
   }
   pkTarget = { btn, vals, cur };
   const pk = $('#picker');
@@ -5674,7 +5723,14 @@ function openLinkChiPhi(v) {
   const info = [v.ten, v.sdt, v.dia_chi].filter(Boolean).join(' · ');
   const kws = `${v.hang_muc || ''} ${v.ten || ''}`.toLowerCase().split(/[\s/&,+()-]+/).filter(w => w.length > 2);
   const score = cp => { const t = `${cp.nhom} ${cp.hang_muc}`.toLowerCase(); return kws.reduce((n, w) => n + (t.includes(w) ? 1 : 0), 0); };
-  const sorted = D.ChiPhi.slice().sort((a, b) => score(b) - score(a));
+  const sorted = D.ChiPhi.slice().sort((a, b) => {
+    const ds = score(b) - score(a);
+    if (ds) return ds;
+    const ga = groupOrderKey(a.nhom, 'Chưa phân nhóm'), gb = groupOrderKey(b.nhom, 'Chưa phân nhóm');
+    if (ga !== gb) return ga - gb;
+    const da = deadlineSortKey(a.moc_chi), db = deadlineSortKey(b.moc_chi);
+    return da === db ? 0 : da - db;
+  });
   const renderOpts = (q = '') => {
     const f = q ? sorted.filter(r => `${r.hang_muc} ${r.nhom} ${r.vendor}`.toLowerCase().includes(q.toLowerCase())) : sorted;
     return f.length ? f.map(r => `<button type="button" class="pk-opt" data-cp-id="${esc(r.id)}"><span class="sp">${esc(r.hang_muc)}<small style="display:block;font-size:12px;color:var(--ink3)">${esc(r.nhom)}${r.vendor ? ' · Đã có: ' + esc(r.vendor).slice(0, 28) : ''}</small></span></button>`).join('')
