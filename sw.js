@@ -1,4 +1,4 @@
-const CACHE = 'dam-cuoi-shell-v1';
+const CACHE = 'dam-cuoi-shell-v2';
 const SHELL = ['./', './index.html', './manifest.json', './img/apple-touch-icon.png', './img/icon-192.png'];
 
 self.addEventListener('install', e => {

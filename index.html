@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Đám cưới">
+<meta name="apple-mobile-web-app-title" content="Sổ tay cưới">
 <title>Kế hoạch đám cưới</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
@@ -328,35 +328,72 @@ body.gate main{width:100%;min-height:100dvh;max-width:420px;padding:calc(18px + 
 .gt-mascot:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 16px 32px -10px rgba(158,27,55,.32),0 0 0 5px #fffefc,0 0 0 6px rgba(197,155,109,.45)}
 .gt-mascot:active{transform:scale(.93)}
 .gt-mascot img{width:72px;height:72px;object-fit:contain;animation:gtFloat 3.6s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(158,27,55,.12))}
+.gt-mascot.ok{box-shadow:0 12px 30px -8px rgba(190,38,70,.36),0 0 0 5px #fffefc,0 0 0 7px rgba(212,165,106,.55)}
+.gt-mascot.ok::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(212,165,106,.75);pointer-events:none;animation:gtHalo .75s cubic-bezier(.22,1,.36,1) forwards}
 .gt-mascot.ok img{animation:gtHop .55s cubic-bezier(.34,1.56,.64,1)}
 .gt-mascot.err img{animation:gtShake .42s ease}
 .gt-mascot-ring{position:absolute;inset:-8px;border-radius:50%;border:1px dashed rgba(197,155,109,.35);pointer-events:none;animation:gtSlowSpin 28s linear infinite}
+.gt-card.ok-glow{border-color:#e2be90;box-shadow:0 28px 60px -20px rgba(190,38,70,.26),0 0 0 3px rgba(212,170,117,.26),inset 0 1px 0 rgba(255,255,255,.95);transition:border-color .35s,box-shadow .35s}
+/* Khung chuyển nhịp giữa các thử thách mật mã */
+.gt-stage{transition:opacity .32s cubic-bezier(.4,0,.2,1),transform .32s cubic-bezier(.4,0,.2,1),filter .32s}
+.gt-stage.leaving{opacity:0;transform:translateY(-10px) scale(.985);filter:blur(1.5px);pointer-events:none}
+.gt-stage.entering{animation:gtStageIn .48s cubic-bezier(.22,1,.36,1) both}
+.gt-prompt{margin:0 0 14px;padding:12px 14px;border-radius:16px;background:linear-gradient(180deg,#fdf9f3 0%,#faf2e8 100%);border:1px solid #ecdecb;text-align:center}
+.gt-prompt-tag{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#9c7a52;margin-bottom:6px}
+.gt-prompt-tag i{display:block;width:18px;height:1px;background:linear-gradient(90deg,transparent,#c9a67d)}
+.gt-prompt-tag i:last-child{background:linear-gradient(90deg,#c9a67d,transparent)}
+.gt-prompt-tag.final{color:var(--red-d)}
+.gt-prompt-tag.final i{background:linear-gradient(90deg,transparent,#d98a9b)}
+.gt-prompt-tag.final i:last-child{background:linear-gradient(90deg,#d98a9b,transparent)}
+.gt-prompt-q{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:14.8px;font-weight:500;line-height:1.54;color:#382a26}
 /* Lời nhắn dịu nhẹ bên trong thiệp */
 .gt-note{position:relative;text-align:center;padding:0 10px 14px;min-height:42px;display:flex;align-items:center;justify-content:center}
-.gt-note p{margin:0;max-width:290px;font-size:13.5px;line-height:1.5;color:#594b45;font-weight:500;animation:gtNoteIn .3s cubic-bezier(.22,1,.36,1)}
+.gt-note p{margin:0;max-width:296px;font-size:13.5px;line-height:1.5;color:#594b45;font-weight:500;animation:gtNoteIn .3s cubic-bezier(.22,1,.36,1)}
 .gt-sep{display:flex;align-items:center;gap:10px;margin:2px 4px 16px;color:#c9a67d}
 .gt-sep i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(197,155,109,.42),transparent)}
 .gt-sep svg{width:10px;height:10px;flex:none;opacity:.75}
 /* Thanh tiêu đề PIN + nút hiện số */
 .gt-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .gt-card-top b{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6c5e56}
+.gt-card-top b.final{color:var(--red-d)}
 .gt-eye{display:inline-flex;align-items:center;gap:5px;border:1px solid #eadfd4;background:#faf6f0;color:#7a6558;border-radius:99px;padding:4px 10px;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .gt-eye:hover,.gt-eye.on{background:#fdf2f4;border-color:#ebc5ce;color:var(--red-d)}
 .gt-eye svg{width:13.5px;height:13.5px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* Thanh tiến trình mảnh vàng hồng */
 .gt-prog{height:2px;width:100%;background:#efe8df;border-radius:99px;overflow:hidden;margin-bottom:14px}
 .gt-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d3a776,#be2646);border-radius:99px;transition:width .35s cubic-bezier(.22,1,.36,1)}
-/* 8 ô PIN chia 2 nửa Vợ ♥ Chồng */
+/* 8 ô PIN chia 2 nửa Vợ ♥ Chồng hoặc định dạng Ngày / Tháng / Năm */
 .gt-pin{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:5px;width:100%}
+.gt-pin.date{grid-template-columns:minmax(0,2fr) auto minmax(0,2fr) auto minmax(0,4fr);gap:3px}
 .gt-pin.err{animation:gtShake .42s ease}
 .gt-grp{display:flex;flex-direction:column;gap:7px;min-width:0}
 .gt-grp-lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8e7e74;text-align:center;white-space:nowrap}
 .gt-boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;min-width:0}
+.gt-boxes.b2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gt-slash{width:12px;height:46px;display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",Georgia,serif;font-size:19px;font-weight:600;color:#cfb089;user-select:none;transition:color .25s,transform .25s cubic-bezier(.34,1.56,.64,1)}
+.gt-slash.lit{color:var(--red);transform:scale(1.12)}
 .gt-box{width:100%;min-width:0;height:46px;border-radius:12px;border:1.5px solid #e5dcd2;background:#faf7f2;font-family:"Playfair Display","Be Vietnam Pro",serif;font-size:20px;font-weight:700;text-align:center;color:#241c1a;padding:0;outline:none;caret-color:var(--red);box-shadow:inset 0 1px 2px rgba(76,38,34,.04);transition:border-color .18s,background .18s,box-shadow .18s,transform .18s cubic-bezier(.34,1.56,.64,1)}
 .gt-box::placeholder{color:#d0c4b8;font-family:"Be Vietnam Pro",sans-serif;font-weight:400;font-size:14px}
 .gt-box:focus{border-color:var(--red);background:#fff;box-shadow:0 6px 16px -8px rgba(190,38,70,.35),0 0 0 3px rgba(190,38,70,.12);transform:translateY(-2px)}
 .gt-box.fill{border-color:#dfa5b2;background:#fff8f9;color:var(--red-d);animation:gtPopBox .22s cubic-bezier(.34,1.56,.64,1)}
+.gt-box.win{border-color:#d4a36a;background:linear-gradient(180deg,#fffdf9 0%,#fff3e4 100%);color:var(--red-d);box-shadow:0 8px 18px -8px rgba(197,145,84,.58),0 0 0 2px rgba(212,163,106,.24);animation:gtWinPop .52s cubic-bezier(.34,1.56,.64,1) var(--wd,0ms) both}
 .gt-pin.err .gt-box{border-color:var(--red);background:#fff2f4}
+/* Khoảnh khắc kỷ niệm khi mở đúng mỗi mật mã — đồng bộ Warm Pearl & Champagne Stationery */
+.gt-reveal{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 10px 4px;animation:gtRevealIn .5s cubic-bezier(.22,1,.36,1) both}
+.gt-rev-ic{position:relative;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#ffffff 0%,#fdf3f4 76%,#f6e1e6 100%);border:1.5px solid #e7d4c0;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 24px -10px rgba(131,19,43,.28),0 0 0 4px #fffefa,0 0 0 5px rgba(184,147,100,.32);animation:gtSealPop .55s cubic-bezier(.34,1.56,.64,1) both}
+.gt-rev-ic.gold{background:radial-gradient(circle at 50% 35%,#ffffff 0%,#fbf5ea 76%,#f2e4cf 100%);border-color:#e3cda9}
+.gt-rev-ic::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(201,157,107,.5);pointer-events:none;animation:gtHalo .95s ease-out .12s forwards}
+.gt-rev-ic img{width:46px;height:46px;object-fit:contain;display:block;filter:drop-shadow(0 3px 6px rgba(76,38,34,.16));animation:gtFloat 3.4s ease-in-out infinite}
+.gt-rev-k{margin-top:14px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9c7a52}
+.gt-rev-title{margin:5px 0 0;font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;line-height:1.25;letter-spacing:.01em;color:#241c1a}
+.gt-rev-title.date{color:var(--red-d);letter-spacing:.08em}
+.gt-rev-rule{display:flex;align-items:center;gap:9px;width:100%;max-width:168px;margin:11px auto 10px;color:#c39e74}
+.gt-rev-rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(184,147,100,.48),transparent)}
+.gt-rev-rule span{font-size:9px;opacity:.85}
+.gt-rev-msg{margin:0;max-width:276px;font-size:13.8px;font-weight:400;line-height:1.62;color:#52443e}
+.gt-rev-bar{width:116px;height:2px;border-radius:99px;background:#efe6da;overflow:hidden;margin:16px auto 8px}
+.gt-rev-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#d3a776,#be2646);transform-origin:left center;animation:gtRevFill var(--rd,3400ms) linear forwards}
+.gt-rev-cap{margin:0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:12.5px;color:#8c7a6e}
 /* Trái tim nối giữa hai nhóm */
 .gt-heart{position:relative;width:24px;height:46px;display:flex;align-items:center;justify-content:center;color:#dcc8bc;transition:color .28s,transform .28s cubic-bezier(.34,1.56,.64,1);user-select:none}
 .gt-heart svg{width:19px;height:19px;overflow:visible}
@@ -398,8 +435,14 @@ body.gate main{width:100%;min-height:100dvh;max-width:420px;padding:calc(18px + 
 @keyframes gtSheen{0%,72%{left:-75%}100%{left:145%}}
 @keyframes gtSway{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(2.2deg) scale(1.02)}}
 @keyframes gtSlowSpin{to{transform:rotate(360deg)}}
-@media (max-width:370px){.gt-head{margin-bottom:46px}.gt-title{font-size:27px}.gt-title em{font-size:30px}.gt-card{padding:48px 14px 16px}.gt-mascot-wrap{top:-40px}.gt-mascot{width:78px;height:78px}.gt-mascot img{width:64px;height:64px}.gt-pin{gap:4px}.gt-boxes{gap:3.5px}.gt-box{height:43px;font-size:18px;border-radius:10px}.gt-heart{width:22px;height:43px}}
-@media (prefers-reduced-motion:reduce){.gt-anim{opacity:1;transform:none;animation:none}.gt-botanical,.gt-mascot img,.gt-mascot-ring,.gt-heart.full,.gt-submit::before,.ins-dock svg{animation:none}}
+@keyframes gtStageIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes gtWinPop{0%{transform:scale(1)}45%{transform:translateY(-6px) scale(1.09)}100%{transform:translateY(0) scale(1)}}
+@keyframes gtHalo{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+@keyframes gtRevealIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes gtSealPop{0%{opacity:0;transform:scale(.45) rotate(-14deg)}60%{opacity:1;transform:scale(1.1) rotate(4deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
+@keyframes gtRevFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:370px){.gt-head{margin-bottom:46px}.gt-title{font-size:27px}.gt-title em{font-size:30px}.gt-card{padding:48px 14px 16px}.gt-mascot-wrap{top:-40px}.gt-mascot{width:78px;height:78px}.gt-mascot img{width:64px;height:64px}.gt-pin{gap:4px}.gt-pin.date{gap:2px}.gt-boxes{gap:3.5px}.gt-box{height:43px;font-size:18px;border-radius:10px}.gt-heart{width:22px;height:43px}.gt-slash{width:10px;height:43px;font-size:17px}.gt-prompt-q{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.gt-anim,.gt-stage.entering,.gt-reveal,.gt-rev-ic,.gt-box.win{opacity:1;transform:none;animation:none}.gt-botanical,.gt-mascot img,.gt-mascot-ring,.gt-heart.full,.gt-submit::before,.ins-dock svg,.gt-rev-ic img{animation:none}}
 /* Màn hình hướng dẫn cài ứng dụng ra Màn hình chính (PWA Install Gate) */
 body.ins-pad main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 .ins-app{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:linear-gradient(180deg,#faf6f0 0%,#f6efe6 100%);border:1px solid #eadfd2;margin-bottom:14px}
@@ -1095,8 +1138,8 @@ function updSync() {
   if (s) s.textContent = loading ? 'Đang tải…' : syncing > 0 ? 'Đang lưu…' : '';
 }
 
-async function api(body) {
-  const r = await fetch(localStorage.wd_api, { method: 'POST', body: JSON.stringify({ ...body, key: localStorage.wd_key }) });
+async function api(body, keyOverride) {
+  const r = await fetch(localStorage.wd_api, { method: 'POST', body: JSON.stringify({ ...body, key: keyOverride ?? localStorage.wd_key }) });
   const j = await r.json();
   if (j.error) throw new Error(j.error);
   return j;
@@ -3101,6 +3144,45 @@ function drawChandelier(ctx, cx, cy, sc, goldHex) {
   ctx.restore();
 }
 
+// Vẽ tên cô dâu & chú rể xếp tầng cân đối trong khung vòm (tự co cỡ chữ nếu vượt maxWidth)
+function drawCoupleNamesStacked(ctx, bride, groom, cx, cy, {
+  size = 42, ampSize = 24, gap = 36, maxWidth = 336,
+  nameColor, ampColor, shadow = false
+}) {
+  const fitSize = (txt, base) => {
+    let s = base;
+    ctx.font = `italic 600 ${s}px "Playfair Display",Georgia,serif`;
+    const w = ctx.measureText(txt).width;
+    if (w > maxWidth) s = Math.max(18, Math.floor(base * (maxWidth / w)));
+    return s;
+  };
+  const s = Math.min(fitSize(bride, size), fitSize(groom, size));
+  const lineIn = Math.round(ampSize * 0.72), lineOut = Math.round(ampSize * 1.75);
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  if (shadow) {
+    ctx.shadowColor = 'rgba(30,18,14,0.16)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 3;
+  }
+  ctx.fillStyle = nameColor;
+  ctx.font = `italic 600 ${s}px "Playfair Display",Georgia,serif`;
+  ctx.fillText(bride, cx, cy - gap);
+  ctx.fillText(groom, cx, cy + gap);
+  ctx.shadowColor = 'transparent';
+  ctx.fillStyle = ampColor;
+  ctx.font = `italic 500 ${ampSize}px "Playfair Display",Georgia,serif`;
+  ctx.fillText('&', cx, cy + 1);
+  ctx.strokeStyle = rgbaHex(ampColor, 0.42);
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(cx - lineOut, cy); ctx.lineTo(cx - lineIn, cy);
+  ctx.moveTo(cx + lineIn, cy); ctx.lineTo(cx + lineOut, cy);
+  ctx.stroke();
+  ctx.restore();
+}
+
 function drawPalSceneCanvas(cv, pal, scene = 'stage') {
   const W = 1080, H = 675;
   cv.width = W; cv.height = H;
@@ -3116,10 +3198,9 @@ function drawPalSceneCanvas(cv, pal, scene = 'stage') {
   const c2Light = mixHex(c2, '#FFF9EE', 0.45);
   const inkOnC0 = isLightHex(c0) ? (isLightHex(c3) ? '#261D1A' : c3) : '#FFFBF5';
   const inkOnC3 = isLightHex(c3) ? '#261D1A' : '#FFFBF5';
-  const names = (localStorage.getItem('wd_story_names') || 'Cô dâu & Chú rể').slice(0, 26);
-  const wdDate = parseDate(cfg('ngay_cuoi'));
-  const dateTxt = wdDate ? dmy(wdDate) : '08/01/2027';
-  const lunarTxt = wdDate ? alStr(wdDate) : '';
+  const brideName = 'Phương Thảo', groomName = 'Công Minh';
+  const nameColorOnC0 = isLightHex(c0) ? (isLightHex(c1) ? mixHex(c1, '#3D1A1C', 0.4) : c1) : c2Light;
+  const ampColorOnC0 = isLightHex(c0) ? mixHex(c2, inkOnC0, 0.22) : c2Light;
   const FS = (w, s, it = false) => `${it ? 'italic ' : ''}${w} ${s}px "Playfair Display",Georgia,serif`;
   const FB = (w, s) => `${w} ${s}px "Be Vietnam Pro",system-ui,sans-serif`;
 
@@ -3229,23 +3310,21 @@ function drawPalSceneCanvas(cv, pal, scene = 'stage') {
 
     // Chữ tên cô dâu chú rể & ngày cưới nổi bật tinh tế
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    drawRingsEmblem(ctx, W / 2, 186, 22, c2, mixHex(c2, '#FFF4D4', 0.4));
+    drawRingsEmblem(ctx, W / 2, 172, 20, c2, mixHex(c2, '#FFF4D4', 0.4));
     ctx.fillStyle = mixHex(c2, inkOnC0, 0.28);
-    ctx.font = FB(700, 15);
-    drawTrackedText(ctx, 'HAPPY WEDDING', W / 2, 228, 5.5);
-    ctx.save();
-    ctx.fillStyle = isLightHex(c0) ? (isLightHex(c1) ? mixHex(c1, '#3D1A1C', 0.4) : c1) : c2Light;
-    ctx.shadowColor = 'rgba(30,18,14,0.16)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
-    ctx.font = FS(600, 46, true);
-    ctx.fillText(names, W / 2, 286);
-    ctx.restore();
+    ctx.font = FB(700, 14);
+    drawTrackedText(ctx, 'HAPPY WEDDING', W / 2, 210, 5.5);
+    drawCoupleNamesStacked(ctx, brideName, groomName, W / 2, 290, {
+      size: 42, ampSize: 24, gap: 36, maxWidth: 336,
+      nameColor: nameColorOnC0, ampColor: ampColorOnC0, shadow: true
+    });
     ctx.strokeStyle = rgbaHex(c2, 0.65); ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.moveTo(W / 2 - 86, 326); ctx.lineTo(W / 2 - 14, 326); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(W / 2 + 14, 326); ctx.lineTo(W / 2 + 86, 326); ctx.stroke();
-    drawSpark(ctx, W / 2, 326, 6, c2);
-    ctx.fillStyle = inkOnC0; ctx.globalAlpha = 0.85;
-    ctx.font = FB(600, 21);
-    ctx.fillText(dateTxt, W / 2, 358);
+    ctx.beginPath(); ctx.moveTo(W / 2 - 82, 366); ctx.lineTo(W / 2 - 14, 366); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(W / 2 + 14, 366); ctx.lineTo(W / 2 + 82, 366); ctx.stroke();
+    drawSpark(ctx, W / 2, 366, 5.5, c2);
+    ctx.fillStyle = inkOnC0; ctx.globalAlpha = 0.84;
+    ctx.font = FS(500, 22, true);
+    ctx.fillText('Ngày chung đôi', W / 2, 398);
     ctx.globalAlpha = 1;
 
     // Phản chiếu mờ của vòm trên sàn catwalk gương
@@ -3536,8 +3615,8 @@ function drawPalSceneCanvas(cv, pal, scene = 'stage') {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = c2Light; ctx.font = FB(700, 13);
     drawTrackedText(ctx, 'SAVE THE DATE', 10, -96, 3.5);
-    ctx.fillStyle = inkOnC3; ctx.font = FS(600, 25, true);
-    ctx.fillText(dateTxt, 10, -44);
+    ctx.fillStyle = inkOnC3; ctx.font = FS(600, 23, true);
+    ctx.fillText('Forever Begins', 10, -44);
     ctx.strokeStyle = rgbaHex(c2, 0.6); ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(-30, -14); ctx.lineTo(50, -14); ctx.stroke();
     ctx.fillStyle = rgbaHex(inkOnC3, 0.84); ctx.font = FB(500, 14);
@@ -3568,20 +3647,22 @@ function drawPalSceneCanvas(cv, pal, scene = 'stage') {
     archPath(ctx, -154, -212, 308, 424, 154, 2); ctx.stroke();
 
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    drawRingsEmblem(ctx, 0, -144, 22, c2, mixHex(c2, '#FFF2D0', 0.45));
-    ctx.fillStyle = mixHex(c2, inkOnC0, 0.25); ctx.font = FB(700, 13);
-    drawTrackedText(ctx, 'THIỆP MỜI CƯỚI', 0, -100, 5);
-    ctx.fillStyle = isLightHex(c0) ? (isLightHex(c1) ? mixHex(c1, '#3A1418', 0.4) : c1) : c2Light;
-    ctx.font = FS(600, 38, true);
-    ctx.fillText(names, 0, -34);
+    drawRingsEmblem(ctx, 0, -152, 19, c2, mixHex(c2, '#FFF2D0', 0.45));
+    ctx.fillStyle = mixHex(c2, inkOnC0, 0.25); ctx.font = FB(700, 12);
+    drawTrackedText(ctx, 'THIỆP MỜI CƯỚI', 0, -114, 4.5);
+    drawCoupleNamesStacked(ctx, brideName, groomName, 0, -36, {
+      size: 34, ampSize: 20, gap: 31, maxWidth: 256,
+      nameColor: nameColorOnC0, ampColor: ampColorOnC0
+    });
     ctx.strokeStyle = rgbaHex(c2, 0.65); ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(-64, 10); ctx.lineTo(64, 10); ctx.stroke();
-    drawSpark(ctx, 0, 10, 5, c2);
-    ctx.fillStyle = inkOnC0; ctx.font = FB(700, 21);
-    ctx.fillText(dateTxt, 0, 48);
-    if (lunarTxt) { ctx.fillStyle = rgbaHex(inkOnC0, 0.66); ctx.font = FB(500, 14); ctx.fillText(lunarTxt, 0, 76); }
-    ctx.fillStyle = rgbaHex(inkOnC0, 0.72); ctx.font = FS(400, 18, true);
-    ctx.fillText('Trân trọng kính mời', 0, 126);
+    ctx.beginPath(); ctx.moveTo(-58, 32); ctx.lineTo(58, 32); ctx.stroke();
+    drawSpark(ctx, 0, 32, 4.5, c2);
+    ctx.fillStyle = inkOnC0; ctx.globalAlpha = 0.88;
+    ctx.font = FS(600, 21, true);
+    ctx.fillText('Ngày chung đôi', 0, 68);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = rgbaHex(inkOnC0, 0.72); ctx.font = FS(400, 17, true);
+    ctx.fillText('Trân trọng kính mời', 0, 110);
 
     // 4. Dấu sáp niêm phong 3D hữu cơ màu c1 ở góc dưới trái tấm thiệp
     ctx.save();
@@ -5813,7 +5894,9 @@ function settings() {
     toast('Đã lưu cài đặt');
   };
 }
-const GATE = { fails: 0, hint: 0, show: false, tap: 0, busy: false, fx: null };
+const BRIDE_QUEST_KEY = 'wd_bride_quest_done';
+const isBrideQuestPending = () => localStorage.getItem(BRIDE_QUEST_KEY) !== '1';
+const GATE = { fails: 0, hint: 0, show: false, tap: 0, busy: false, fx: null, step: 0, pendingKey: '', pendingData: null };
 const GATE_HINTS = [
   'Mật mã chia làm đôi: <b>4 số của vợ</b> ♥ <b>4 số của chồng</b> — luôn ưu tiên vợ trước, chồng sau nhé.',
   'Hai cột mốc đặc biệt nhất mỗi năm mà tụi mình luôn nhớ để chúc mừng nhau đó vợ yêu.',
@@ -5828,6 +5911,110 @@ const GATE_TAPS = [
   'Bí mật của riêng hai vợ chồng mình, không tiết lộ cho ai đâu nha.',
   'Nhập đủ 8 số là mở ra cả hành trình cưới của tụi mình liền đó.',
   'Hôm nay vợ xinh lắm, mở khóa vào xem kế hoạch ngày chung đôi thôi nào.',
+];
+const GATE_QUEST_STEPS = [
+  {
+    id: 'key',
+    mode: 'couple',
+    title: 'Mật mã tình yêu',
+    defaultShow: false,
+    bubble: 'Chào vợ yêu, nhập mật mã riêng của tụi mình để mở sổ cưới nha.',
+    btnLabel: 'Mở sổ cưới',
+    shortErr: 'Nhập đủ 8 chữ số đã vợ ơi (4 số của vợ + 4 số của chồng nhé).',
+    wrongErr: 'Mật mã chưa đúng rồi vợ ơi — thử lại hoặc bấm gợi ý bên dưới nha.',
+    hints: GATE_HINTS,
+    fails: GATE_FAILS,
+    taps: GATE_TAPS,
+    winBubble: 'Vợ nhớ chuẩn không cần chỉnh luôn!',
+    reveal: {
+      img: 'heart',
+      tone: '',
+      kicker: 'Mật mã tình yêu',
+      title: 'Chưa dễ thế đâu vợ ơi',
+      msg: 'Qua ải đầu mượt quá ta, nhưng chồng còn muốn thử trí nhớ của vợ thêm chút nữa nè.',
+      next: 'Chuyển sang câu tiếp theo…',
+      delay: 4800,
+    },
+  },
+  {
+    id: 'chatible',
+    mode: 'date',
+    hash: 'zpo8g',
+    title: 'Ngày mình bắt đầu',
+    defaultShow: true,
+    promptTag: 'Kỷ niệm tụi mình',
+    prompt: 'Ngày đầu tiên vợ chồng mình quen nhau là ngày nào nhỉ?',
+    bubble: 'Qua ải đầu mượt quá ta! Giờ thử trí nhớ vợ yêu chút nha ♥',
+    btnLabel: 'Gửi đáp án cho chồng',
+    shortErr: 'Nhập đủ 8 chữ số Ngày / Tháng / Năm đã vợ ơi (thêm số 0 ở trước nếu có nha).',
+    wrongErr: 'Chưa đúng ngày đó rồi vợ ơi — nhớ thêm số 0 trước ngày/tháng hoặc xem gợi ý bên dưới nha.',
+    hints: [
+      'Nhập đủ <b>8 chữ số</b> dạng <b>Ngày / Tháng / Năm</b> (ví dụ ngày 9 thì nhập <b>09</b>) nha vợ yêu.',
+      'Một ngày đầu hạ nhiều năm trước — khi hai đứa còn xa lạ mà lại bắt đầu câu chuyện từ dòng tin nhắn ngẫu nhiên trên <b>Chatible</b> đó.',
+      'Vẫn chưa nhớ ra ngày mình quen nhau hả vợ? Vậy là ghi sổ nợ chồng một điều ước rồi nha — nhắn chồng nhắc nhỏ cho nè ♥',
+    ],
+    fails: [
+      'Suýt trúng rồi vợ ơi! Nhớ lại hôm tụi mình nhắn tin ngẫu nhiên trên Chatible xem nào.',
+      'Ơ kìa, thử kiểm tra xem vợ đã gõ đủ số 0 ở trước ngày và tháng chưa nha.',
+      'Quên ngày đầu tiên quen chồng là chồng dỗi thật đó nha — bấm gợi ý đi vợ yêu!',
+    ],
+    taps: [
+      'Nhờ dòng tin nhắn ngẫu nhiên ngày ấy mới có tụi mình hôm nay đó.',
+      'Gõ 2 số ngày, 2 số tháng và 4 số năm nha vợ yêu.',
+      'Cố lên nào vợ ơi, sắp mở được sổ cưới rồi đó!',
+    ],
+    winBubble: 'Trí nhớ vợ yêu đỉnh thật sự đó ♥',
+    reveal: {
+      img: 'envelope',
+      tone: 'gold',
+      kicker: 'Ngày mình bắt đầu',
+      title: '03 · 06 · 2017',
+      isDate: true,
+      msg: 'Từ một dòng tin nhắn ngẫu nhiên ngày ấy, tụi mình đã nắm tay nhau đi tới tận hôm nay.',
+      next: 'Chồng hỏi vợ câu cuối…',
+      delay: 5200,
+    },
+  },
+  {
+    id: 'hanoi',
+    mode: 'date',
+    hash: '1bsqx30',
+    isFinal: true,
+    title: 'Ngày về bên nhau',
+    defaultShow: true,
+    promptTag: 'Chồng hỏi vợ câu cuối',
+    prompt: 'Ngày đầu tiên anh lên Hà Nội, chính thức ở chung với em sau bao nhiêu năm yêu xa là ngày nào nhỉ?',
+    bubble: 'Vợ trả lời đúng là mở sổ cưới luôn ♥',
+    btnLabel: 'Mở sổ cưới của tụi mình',
+    shortErr: 'Nhập đủ 8 chữ số Ngày / Tháng / Năm đã vợ ơi (thêm số 0 ở trước nếu có nha).',
+    wrongErr: 'Chưa phải ngày này rồi vợ yêu ơi — thử nhớ lại hoặc xem gợi ý của chồng nha.',
+    hints: [
+      'Vẫn là <b>8 chữ số</b> dạng <b>Ngày / Tháng / Năm</b> — ngày tụi mình chính thức khép lại quãng thời gian yêu xa, về ở chung đó em.',
+      'Một ngày xuân sau Tết chưa lâu — khi anh xách hành lý lên Hà Nội làm việc và bước vào hành trình ở gần em.',
+      'Quên ngày đặc biệt này là chồng dỗi nhẹ đó nha vợ yêu — mau nhắn chồng để chồng bật mí nhỏ cho nè ♥',
+    ],
+    fails: [
+      'Chưa đúng ngày này rồi vợ ơi — nhớ lại ngày anh chính thức lên Hà Nội ở chung với em xem nào.',
+      'Gần lắm rồi đó vợ! Kiểm tra lại xem ngày và tháng đã gõ đủ 2 chữ số chưa nha.',
+      'Quyết định đúng nhất đời anh mà vợ quên mất rồi hả? Bấm gợi ý bên dưới đi nè vợ yêu ♥',
+    ],
+    taps: [
+      'Lên Hà Nội làm việc và ở gần em là quyết định đúng nhất của anh.',
+      'Câu cuối rồi đó vợ yêu, nhập đúng là mở cánh cửa sổ cưới liền luôn!',
+      'Từ bao năm yêu xa tới ngày sắp về chung một nhà — thương vợ nhiều lắm ♥',
+    ],
+    winBubble: 'Đúng chuẩn hết cả rồi, thương vợ nhiều lắm ♥',
+    reveal: {
+      img: 'house',
+      tone: 'gold',
+      kicker: 'Về chung một nhà',
+      title: '17 · 03 · 2024',
+      isDate: true,
+      msg: 'Quyết định đúng nhất của anh khi lên Hà Nội làm việc và ở gần em.',
+      next: 'Đang mở sổ cưới của tụi mình…',
+      delay: 5000,
+    },
+  },
 ];
 
 function setGateMood(mood, text) {
@@ -5938,28 +6125,29 @@ function startGateFx(canvas) {
 
   const burst = (x, y, mode = 'tap') => {
     const grand = mode === 'unlock';
+    const celebrate = mode === 'step';
     canvas.classList.add('top');
-    const count = grand ? 46 : 11;
-    const colors = grand
+    const count = grand ? 54 : celebrate ? 34 : 11;
+    const colors = grand || celebrate
       ? ['#be2646', '#d84d6c', '#efb4c3', '#d4aa75', '#e8cba0', '#f7dce3']
       : ['#d85b77', '#efb7c4', '#d4aa75', '#e7c99f'];
     for (let i = 0; i < count; i++) {
       const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-      const spd = grand ? 2.6 + Math.random() * 5.2 : 1.1 + Math.random() * 2.2;
+      const spd = grand ? 2.8 + Math.random() * 5.4 : celebrate ? 2.1 + Math.random() * 4.2 : 1.1 + Math.random() * 2.2;
       bursts.push({
         x, y,
         vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - (grand ? 2.2 : 1.1),
-        g: grand ? 0.075 : 0.045,
+        vy: Math.sin(ang) * spd - (grand ? 2.4 : celebrate ? 1.9 : 1.1),
+        g: grand ? 0.075 : celebrate ? 0.062 : 0.045,
         drag: 0.978,
-        size: grand ? 5.5 + Math.random() * 5.5 : 3.5 + Math.random() * 3.5,
+        size: grand ? 5.5 + Math.random() * 5.5 : celebrate ? 4.8 + Math.random() * 4.6 : 3.5 + Math.random() * 3.5,
         rot: Math.random() * Math.PI * 2,
         vrot: (Math.random() - 0.5) * 0.16,
         flip: Math.random() * Math.PI * 2,
         vflip: 0.08 + Math.random() * 0.1,
         life: 1,
-        decay: grand ? 0.011 + Math.random() * 0.008 : 0.022 + Math.random() * 0.012,
-        kind: grand ? (i % 5 === 0 ? 'heart' : i % 3 === 0 ? 'foil' : 'petal') : (i % 3 === 0 ? 'spark' : 'petal'),
+        decay: grand ? 0.01 + Math.random() * 0.008 : celebrate ? 0.013 + Math.random() * 0.009 : 0.022 + Math.random() * 0.012,
+        kind: (grand || celebrate) ? (i % 4 === 0 ? 'heart' : i % 3 === 0 ? 'foil' : i % 5 === 0 ? 'spark' : 'petal') : (i % 3 === 0 ? 'spark' : 'petal'),
         color: colors[i % colors.length],
       });
     }
@@ -6100,8 +6288,8 @@ function buildInstallContent() {
   const checkSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 
   const appRow = `<div class="ins-app">
-    <div class="ins-ico"><img src="img/apple-touch-icon.png" alt="Đám cưới"></div>
-    <div class="ins-meta"><b>Đám cưới</b><span>Ứng dụng toàn màn hình · Không thanh trình duyệt</span></div>
+    <div class="ins-ico"><img src="img/apple-touch-icon.png" alt="Sổ tay cưới"></div>
+    <div class="ins-meta"><b>Sổ tay cưới</b><span>Ứng dụng toàn màn hình · Không thanh trình duyệt</span></div>
   </div>`;
 
   // Trường hợp 1: Mở trong trình duyệt nhúng (Zalo, Messenger, Facebook, TikTok...)
@@ -6115,7 +6303,7 @@ function buildInstallContent() {
         <div class="ins-steps">
           <div class="ins-step"><span class="ins-num">1</span><div>Bấm nút <strong>⋯</strong> hoặc biểu tượng ${compassSvg} ở góc màn hình.</div></div>
           <div class="ins-step"><span class="ins-num">2</span><div>Chọn <strong>Mở bằng ${br}</strong> (trình duyệt trong Zalo/Messenger chưa hỗ trợ cài app).</div></div>
-          <div class="ins-step"><span class="ins-num">3</span><div>Thêm vào <strong>Màn hình chính</strong> từ ${br} rồi mở biểu tượng <strong>Đám cưới</strong> để nhập mật mã.</div></div>
+          <div class="ins-step"><span class="ins-num">3</span><div>Thêm vào <strong>Màn hình chính</strong> từ ${br} rồi mở biểu tượng <strong>Sổ tay cưới</strong> để nhập mật mã.</div></div>
         </div>
         <button type="button" class="gt-submit ready" id="insCopyBtn">${copySvg}<span>Sao chép link để mở bằng ${br}</span></button>`
     };
@@ -6125,11 +6313,11 @@ function buildInstallContent() {
   if (env.android && PWA.installed) {
     return {
       mood: 'wave',
-      bubble: 'Cài xong rồi nè! Giờ thoát trình duyệt và mở biểu tượng Đám cưới ngoài Màn hình chính nha ♥',
+      bubble: 'Cài xong rồi nè! Giờ thoát trình duyệt và mở biểu tượng Sổ tay cưới ngoài Màn hình chính nha ♥',
       dock: false,
       html: `${appRow}
         <div class="ins-ok">${checkSvg}<span>Đã thêm vào Màn hình chính</span></div>
-        <p class="ins-note">Hãy về <b>Màn hình chính</b> và bấm biểu tượng <b>Đám cưới</b> để bắt đầu nhập mật mã và dùng toàn màn hình.</p>`
+        <p class="ins-note">Hãy về <b>Màn hình chính</b> và bấm biểu tượng <b>Sổ tay cưới</b> để bắt đầu nhập mật mã và dùng toàn màn hình.</p>`
     };
   }
 
@@ -6141,7 +6329,7 @@ function buildInstallContent() {
       dock: false,
       html: `${appRow}
         <button type="button" class="gt-submit ready" id="insAndroidBtn">${dlSvg}<span>Cài ứng dụng vào Màn hình chính</span></button>
-        <p class="ins-note">Cài xong chỉ cần mở biểu tượng <b>Đám cưới</b> ngoài Màn hình chính để bắt đầu nhập mật mã — miễn phí, làm đúng 1 lần ♥</p>`
+        <p class="ins-note">Cài xong chỉ cần mở biểu tượng <b>Sổ tay cưới</b> ngoài Màn hình chính để bắt đầu nhập mật mã — miễn phí, làm đúng 1 lần ♥</p>`
     };
   }
 
@@ -6155,9 +6343,9 @@ function buildInstallContent() {
         <div class="ins-steps">
           <div class="ins-step"><span class="ins-num">1</span><div>Bấm nút ${dotsSvg} ở <strong>góc trên bên phải</strong> trình duyệt.</div></div>
           <div class="ins-step"><span class="ins-num">2</span><div>Chọn <strong>Thêm vào Màn hình chính</strong> → bấm <strong>Cài đặt</strong>.</div></div>
-          <div class="ins-step"><span class="ins-num">3</span><div>Về Màn hình chính, mở biểu tượng <strong>Đám cưới</strong> để bắt đầu nhập mật mã.</div></div>
+          <div class="ins-step"><span class="ins-num">3</span><div>Về Màn hình chính, mở biểu tượng <strong>Sổ tay cưới</strong> để bắt đầu nhập mật mã.</div></div>
         </div>
-        <p class="ins-note">Nếu máy đã cài sẵn rồi, chỉ cần về <b>Màn hình chính</b> và mở biểu tượng <b>Đám cưới</b> là dùng được ngay ♥</p>`
+        <p class="ins-note">Nếu máy đã cài sẵn rồi, chỉ cần về <b>Màn hình chính</b> và mở biểu tượng <b>Sổ tay cưới</b> là dùng được ngay ♥</p>`
     };
   }
 
@@ -6176,7 +6364,7 @@ function buildInstallContent() {
       <div class="ins-steps">
         <div class="ins-step"><span class="ins-num">1</span><div>${step1}</div></div>
         <div class="ins-step"><span class="ins-num">2</span><div>Cuộn xuống <small style="color:#7d6f67">(hoặc chạm <b>Xem thêm</b>)</small> → chọn <strong>Thêm vào Màn hình chính</strong> ${plusSvg}.</div></div>
-        <div class="ins-step"><span class="ins-num">3</span><div>Bật <strong>Mở dưới dạng ứng dụng web</strong> <small style="color:#7d6f67">(nếu có)</small> → chạm <strong>Thêm</strong> ở góc trên phải, rồi mở biểu tượng <strong>Đám cưới</strong> ngoài Màn hình chính.</div></div>
+        <div class="ins-step"><span class="ins-num">3</span><div>Bật <strong>Mở dưới dạng ứng dụng web</strong> <small style="color:#7d6f67">(nếu có)</small> → chạm <strong>Thêm</strong> ở góc trên phải, rồi mở biểu tượng <strong>Sổ tay cưới</strong> ngoài Màn hình chính.</div></div>
       </div>
       <p class="ins-note">Nếu không thấy mục này, cuộn cuối danh sách → chạm <b>Sửa tác vụ</b> → chọn <b>Thêm vào Màn hình chính</b>. Chỉ làm 1 lần&nbsp;♥</p>`
   };
@@ -6304,25 +6492,78 @@ function setup(err) {
   document.body.classList.add('gate');
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#fcf9f4');
   $('#nav').innerHTML = '';
-  GATE.busy = false;
+
+  const questActive = isBrideQuestPending();
   const isWrongKey = err && /sai mã/i.test(err);
+  GATE.busy = false;
+  GATE.step = 0;
+  GATE.hint = 0;
+  GATE.pendingKey = '';
+  GATE.pendingData = null;
   if (isWrongKey) { localStorage.removeItem('wd_key'); GATE.fails++; }
+  else GATE.fails = 0;
+
+  const firstStep = GATE_QUEST_STEPS[0];
   const initMood = err ? 'alert' : 'wave';
   const initBubble = isWrongKey
     ? GATE_FAILS[Math.min(GATE.fails - 1, GATE_FAILS.length - 1)]
     : err
       ? 'Mạng đang hơi chập chờn, vợ thử bấm mở lại chút nha.'
-      : 'Chào vợ yêu, nhập mật mã riêng của tụi mình để mở sổ cưới nha.';
+      : firstStep.bubble;
 
   const eyeSvg = show => show
     ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>'
     : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
   const ringsBtnSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.2" cy="13.2" r="5.3"/><circle cx="14.8" cy="13.2" r="5.3"/><path d="M12.6 6.2 14.8 4l2.2 2.2-2.2 2.2Z"/></svg>';
+  const keyHintSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.85 12.15 8.65-8.65"/><path d="m16 7 2 2"/><path d="m18.5 4.5 2 2"/></svg>';
   const sprigSvg = '<svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10C38 42 58 78 72 138"/><path d="M36 42C56 32 76 34 90 46C72 52 54 52 36 42Z"/><path d="M48 64C28 62 16 74 14 90C30 88 42 78 48 64Z"/><path d="M58 84C78 74 98 78 112 92C92 98 74 96 58 84Z"/><path d="M65 108C46 108 34 120 32 136C48 134 60 122 65 108Z"/><circle cx="98" cy="34" r="3.5"/><circle cx="118" cy="64" r="2.2"/><circle cx="24" cy="112" r="2.4"/></svg>';
 
-  const pinGroup = (start, title) => `<div class="gt-grp"><div class="gt-grp-lbl">${title}</div><div class="gt-boxes">${
-    [0, 1, 2, 3].map(i => `<input class="gt-box" size="1" type="${GATE.show ? 'text' : 'password'}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="${title} số ${i + 1}" data-idx="${start + i}" placeholder="·">`).join('')
+  const pinBoxes = (start, count, title, show, ph) => `<div class="gt-grp"><div class="gt-grp-lbl">${title}</div><div class="gt-boxes${count === 2 ? ' b2' : ''}">${
+    Array.from({ length: count }, (_, i) => `<input class="gt-box" size="1" type="${show ? 'text' : 'password'}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="${title} số ${i + 1}" data-idx="${start + i}" placeholder="${ph}">`).join('')
   }</div></div>`;
+
+  const buildPinHtml = (step, show) => step.mode === 'date'
+    ? `<div class="gt-pin date" id="gtPin">
+        ${pinBoxes(0, 2, 'Ngày', show, '·')}
+        <div class="gt-slash" data-slash="0" aria-hidden="true">/</div>
+        ${pinBoxes(2, 2, 'Tháng', show, '·')}
+        <div class="gt-slash" data-slash="1" aria-hidden="true">/</div>
+        ${pinBoxes(4, 4, 'Năm', show, '·')}
+      </div>`
+    : `<div class="gt-pin" id="gtPin">
+        ${pinBoxes(0, 4, 'Vợ', show, '·')}
+        <div class="gt-heart" id="gtHeart" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <defs><linearGradient id="gtHeartHalf" x1="0" x2="1" y1="0" y2="0"><stop offset="50%" stop-color="#d95b77"/><stop offset="50%" stop-color="transparent"/></linearGradient></defs>
+            <path class="h-fill" d="M12 20.5s-7.4-4.7-9.4-8.9C1.1 8.4 3 4.8 6.6 4.5c2-.2 3.8.9 5.4 2.8 1.6-1.9 3.4-3 5.4-2.8 3.6.3 5.5 3.9 4 7.1-2 4.2-9.4 8.9-9.4 8.9Z"/>
+          </svg>
+        </div>
+        ${pinBoxes(4, 4, 'Chồng', show, '·')}
+      </div>`;
+
+  const buildStageHtml = (step, show, initErr) => {
+    const promptHtml = step.prompt ? `
+      <div class="gt-prompt">
+        <div class="gt-prompt-tag${step.isFinal ? ' final' : ''}"><i></i><span>${esc(step.promptTag)}</span><i></i></div>
+        <p class="gt-prompt-q">${esc(step.prompt)}</p>
+      </div>` : '';
+    return `${promptHtml}
+      <div class="gt-card-top">
+        <b${step.isFinal ? ' class="final"' : ''}>${esc(step.title)}</b>
+        <button type="button" class="gt-eye${show ? ' on' : ''}" id="gtEye">
+          <span class="gt-eye-ic">${eyeSvg(show)}</span>
+          <span class="gt-eye-tx">${show ? 'Ẩn số' : 'Hiện số'}</span>
+        </button>
+      </div>
+      <div class="gt-prog" aria-hidden="true"><i id="gtProg"></i></div>
+      ${buildPinHtml(step, show)}
+      <div class="gt-err" id="gtErr" ${initErr ? '' : 'hidden'}>${initErr ? esc(initErr) : ''}</div>
+      <button type="submit" class="gt-submit" id="gtBtn">${ringsBtnSvg}<span>${esc(step.btnLabel)}</span></button>
+      <div class="gt-tools">
+        <button type="button" class="gt-hint-btn" id="gtHintBtn"></button>
+      </div>
+      <div class="gt-hint" id="gtHint" hidden></div>`;
+  };
 
   $('#app').innerHTML = `
   <div class="gt-grain" aria-hidden="true"></div>
@@ -6351,35 +6592,7 @@ function setup(err) {
       <div class="gt-note"><p id="gtBubble">${esc(initBubble)}</p></div>
       <div class="gt-sep" aria-hidden="true"><i></i><svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 0 7.6 4.4 12 6 7.6 7.6 6 12 4.4 7.6 0 6 4.4 4.4Z"/></svg><i></i></div>
 
-      <div class="gt-card-top">
-        <b>Mật mã tình yêu</b>
-        <button type="button" class="gt-eye${GATE.show ? ' on' : ''}" id="gtEye">
-          <span class="gt-eye-ic">${eyeSvg(GATE.show)}</span>
-          <span class="gt-eye-tx">${GATE.show ? 'Ẩn số' : 'Hiện số'}</span>
-        </button>
-      </div>
-
-      <div class="gt-prog" aria-hidden="true"><i id="gtProg"></i></div>
-
-      <div class="gt-pin" id="gtPin">
-        ${pinGroup(0, 'Vợ')}
-        <div class="gt-heart" id="gtHeart" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <defs><linearGradient id="gtHeartHalf" x1="0" x2="1" y1="0" y2="0"><stop offset="50%" stop-color="#d95b77"/><stop offset="50%" stop-color="transparent"/></linearGradient></defs>
-            <path class="h-fill" d="M12 20.5s-7.4-4.7-9.4-8.9C1.1 8.4 3 4.8 6.6 4.5c2-.2 3.8.9 5.4 2.8 1.6-1.9 3.4-3 5.4-2.8 3.6.3 5.5 3.9 4 7.1-2 4.2-9.4 8.9-9.4 8.9Z"/>
-          </svg>
-        </div>
-        ${pinGroup(4, 'Chồng')}
-      </div>
-
-      <div class="gt-err" id="gtErr" ${err ? '' : 'hidden'}>${err ? esc(isWrongKey ? 'Mật mã chưa khớp rồi vợ ơi, thử lại hoặc xem gợi ý bên dưới nhé.' : err) : ''}</div>
-
-      <button type="submit" class="gt-submit" id="gtBtn">${ringsBtnSvg}<span>Mở sổ cưới</span></button>
-
-      <div class="gt-tools">
-        <button type="button" class="gt-hint-btn" id="gtHintBtn"></button>
-      </div>
-      <div class="gt-hint" id="gtHint" ${GATE.hint ? '' : 'hidden'}>${GATE.hint ? GATE_HINTS[GATE.hint - 1] : ''}</div>
+      <div class="gt-stage" id="gtStage"></div>
     </form>
 
     <div class="gt-foot gt-anim" style="--d:260ms">
@@ -6390,10 +6603,9 @@ function setup(err) {
 
   startGateFx($('#gtCanvas'));
 
-  const cardEl = $('#setup'), boxes = [...document.querySelectorAll('.gt-box')];
-  const pinEl = $('#gtPin'), heartEl = $('#gtHeart'), progEl = $('#gtProg'), errEl = $('#gtErr'), btnEl = $('#gtBtn'), hintBtn = $('#gtHintBtn'), hintEl = $('#gtHint');
-  const getCode = () => boxes.map(b => b.value).join('');
-  let prevLen = 0;
+  const cardEl = $('#setup'), stageEl = $('#gtStage');
+  const wait = ms => new Promise(res => setTimeout(res, ms));
+  let submitCurrent = () => {};
 
   // Ánh sáng lụa nhẹ theo con trỏ trên tấm thiệp
   cardEl.addEventListener('pointermove', e => {
@@ -6405,162 +6617,306 @@ function setup(err) {
   });
   cardEl.addEventListener('pointerleave', () => cardEl.style.setProperty('--sh', '0'));
 
-  const pulseHeart = () => {
-    heartEl.classList.remove('pulse');
-    void heartEl.offsetWidth;
-    heartEl.classList.add('pulse');
-    const r = heartEl.getBoundingClientRect();
-    GATE.fx?.burst(r.left + r.width / 2, r.top + r.height / 2, 'tap');
-  };
-
-  const syncPinUI = () => {
-    boxes.forEach(b => b.classList.toggle('fill', !!b.value));
-    const n = getCode().length;
-    if (progEl) progEl.style.width = (n / 8 * 100) + '%';
-    heartEl.classList.toggle('half', n >= 4 && n < 8);
-    heartEl.classList.toggle('full', n === 8);
-    btnEl.classList.toggle('ready', n === 8);
-    if ((prevLen < 4 && n >= 4) || (prevLen < 8 && n === 8)) pulseHeart();
-    prevLen = n;
-    pinEl.classList.remove('err');
-  };
-
-  // Step 1: Điều khiển nhập 8 ô PIN (tự nhảy ô, hỗ trợ dán, backspace, mũi tên)
-  boxes.forEach((box, idx) => {
-    box.addEventListener('focus', () => box.select());
-    box.addEventListener('input', () => {
-      const digits = box.value.replace(/\D/g, '');
-      if (!digits) { box.value = ''; syncPinUI(); return; }
-      let next = Math.min(idx + 1, boxes.length - 1);
-      if (digits.length >= 3) {
-        for (let k = 0; k < digits.length && idx + k < boxes.length; k++) boxes[idx + k].value = digits[k];
-        next = Math.min(idx + digits.length, boxes.length - 1);
-      } else {
-        // Nếu ô đã có số cũ và vợ gõ đè số mới trên mobile, lấy chữ số mới nhất
-        box.value = digits.slice(-1);
-      }
-      syncPinUI();
-      errEl.hidden = true;
-      const code = getCode();
-      if (code.length === 4 && idx < 4) setGateMood('think', 'Xong phần của vợ rồi — tới phần của chồng nha.');
-      else if (code.length < 8) setGateMood('think', 'Đang kiểm tra trí nhớ của vợ yêu nè…');
-      if (code.length === 8) { box.blur(); setTimeout(() => unlockGate(code), 180); }
-      else boxes[next]?.focus();
-    });
-    box.addEventListener('keydown', e => {
-      if (e.key === 'Backspace' && !box.value && idx > 0) {
-        boxes[idx - 1].value = '';
-        syncPinUI();
-        boxes[idx - 1].focus();
-      } else if (e.key === 'ArrowLeft' && idx > 0) { e.preventDefault(); boxes[idx - 1].focus(); }
-      else if (e.key === 'ArrowRight' && idx < boxes.length - 1) { e.preventDefault(); boxes[idx + 1].focus(); }
-    });
-    box.addEventListener('paste', e => {
-      const text = (e.clipboardData?.getData('text') || '').replace(/\D/g, '');
-      if (!text) return;
-      e.preventDefault();
-      for (let k = 0; k < boxes.length; k++) boxes[k].value = text[k] || '';
-      syncPinUI();
-      const code = getCode();
-      if (code.length === 8) setTimeout(() => unlockGate(code), 180);
-      else boxes[Math.min(code.length, boxes.length - 1)]?.focus();
-    });
-  });
-
-  // Step 2: Ẩn/hiện số, gợi ý tăng dần độ trêu, và chạm mascot để tương tác
-  const eyeBtn = $('#gtEye');
-  eyeBtn.onclick = () => {
-    GATE.show = !GATE.show;
-    boxes.forEach(b => b.type = GATE.show ? 'text' : 'password');
-    eyeBtn.classList.toggle('on', GATE.show);
-    eyeBtn.querySelector('.gt-eye-ic').innerHTML = eyeSvg(GATE.show);
-    eyeBtn.querySelector('.gt-eye-tx').textContent = GATE.show ? 'Ẩn số' : 'Hiện số';
-  };
-  const keyHintSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.85 12.15 8.65-8.65"/><path d="m16 7 2 2"/><path d="m18.5 4.5 2 2"/></svg>';
-  const updateHintBtn = () => {
-    const label = GATE.hint === 0 ? 'Quên mật mã rồi hả vợ?' : GATE.hint < GATE_HINTS.length ? 'Gợi ý thêm chút nữa đi chồng' : 'Đọc lại gợi ý cuối nè';
-    hintBtn.innerHTML = `${keyHintSvg}<span>${label}</span>`;
-  };
-  updateHintBtn();
-  hintBtn.onclick = () => {
-    GATE.hint = GATE.hint < GATE_HINTS.length ? GATE.hint + 1 : 1;
-    hintEl.innerHTML = GATE_HINTS[GATE.hint - 1];
-    hintEl.hidden = false;
-    hintEl.style.animation = 'none'; void hintEl.offsetWidth; hintEl.style.animation = '';
-    updateHintBtn();
-    setGateMood(GATE.hint === 2 ? 'idle' : 'think', GATE.hint === 2 ? 'Gợi ý kín đáo vậy thôi, vợ đoán ra ngay mà đúng không?' : 'Chồng mở gợi ý nhỏ cho vợ yêu rồi nè.');
-  };
   $('#gtMascot').onclick = e => {
     if (GATE.busy) return;
-    const msg = GATE_TAPS[GATE.tap++ % GATE_TAPS.length];
+    const taps = GATE_QUEST_STEPS[GATE.step]?.taps || GATE_TAPS;
+    const msg = taps[GATE.tap++ % taps.length];
     setGateMood(GATE.tap % 2 ? 'wave' : 'idle', msg);
     const r = e.currentTarget.getBoundingClientRect();
     GATE.fx?.burst(r.left + r.width / 2, r.top + r.height / 2, 'tap');
   };
 
-  // Step 3: Xác thực mật khẩu với Apps Script + hiệu ứng mở khóa
-  async function unlockGate(code) {
-    if (GATE.busy) return;
-    if (code.length < 8) {
-      errEl.textContent = 'Nhập đủ 8 chữ số đã vợ ơi (4 số của vợ + 4 số của chồng nhé).';
-      errEl.hidden = false;
-      pinEl.classList.remove('err'); void pinEl.offsetWidth; pinEl.classList.add('err');
-      setGateMood('alert', 'Còn thiếu vài số nữa đó vợ yêu ơi!');
-      (boxes.find(b => !b.value) || boxes[0]).focus();
-      return;
+  const buzz = pat => { if (navigator.vibrate) try { navigator.vibrate(pat); } catch {} };
+
+  const fireCardBurst = mode => {
+    const r = cardEl.getBoundingClientRect();
+    GATE.fx?.burst(r.left + r.width / 2, r.top + r.height * 0.42, mode);
+  };
+
+  // Step 1: Hiệu ứng sóng vàng hồng qua 8 ô số + thiệp chúc mừng kỷ niệm giữa các bước
+  async function playStepSuccess(boxes, step, isGrand) {
+    boxes.forEach((b, i) => {
+      b.style.setProperty('--wd', `${i * 42}ms`);
+      b.classList.add('win');
+    });
+    cardEl.classList.add('ok-glow');
+    setGateMood('wave', step.winBubble);
+    fireCardBurst(isGrand ? 'unlock' : 'step');
+    buzz(isGrand ? [15, 28, 15, 28, 45] : [15, 30, 22]);
+    if (isGrand) {
+      spawnGateHearts();
+      setTimeout(() => fireCardBurst('unlock'), 260);
     }
-    GATE.busy = true;
-    errEl.hidden = true;
-    boxes.forEach(b => b.disabled = true);
-    btnEl.disabled = true;
-    btnEl.innerHTML = '<span class="gt-spin"></span><span>Đang mở sổ cưới…</span>';
-    setGateMood('think', 'Chờ chút nha, đang mở khóa sổ cưới của tụi mình…');
-    localStorage.wd_key = code;
-    try {
-      const data = await api({ action: 'all' });
-      GATE.fails = 0; GATE.hint = 0;
-      setGateMood('wave', 'Đúng chuẩn luôn! Chào mừng vợ yêu vào sổ cưới của tụi mình.');
-      btnEl.innerHTML = '<span>Mở khóa thành công</span>';
-      const r = cardEl.getBoundingClientRect();
-      GATE.fx?.burst(r.left + r.width / 2, r.top + r.height * 0.42, 'unlock');
-      await new Promise(res => setTimeout(res, 820));
-      $('#gtWrap')?.classList.add('out');
-      await new Promise(res => setTimeout(res, 340));
-      D = normD(data); persist(); render();
-      toast('Chào mừng vợ yêu ♥');
-    } catch (e) {
-      GATE.busy = false;
-      boxes.forEach(b => b.disabled = false);
-      btnEl.disabled = false;
-      btnEl.innerHTML = `${ringsBtnSvg}<span>Mở sổ cưới</span>`;
-      const wrong = /sai mã/i.test(e.message);
-      if (wrong) {
-        localStorage.removeItem('wd_key');
-        GATE.fails++;
-        boxes.forEach(b => b.value = '');
-        syncPinUI();
-        pinEl.classList.remove('err'); void pinEl.offsetWidth; pinEl.classList.add('err');
-        const msg = GATE_FAILS[Math.min(GATE.fails - 1, GATE_FAILS.length - 1)];
-        setGateMood('alert', msg);
-        errEl.textContent = 'Mật mã chưa đúng rồi vợ ơi — thử lại hoặc bấm gợi ý bên dưới nha.';
-        errEl.hidden = false;
-        if (GATE.fails >= 2 && GATE.hint === 0) {
-          GATE.hint = 1;
-          hintEl.innerHTML = GATE_HINTS[0];
-          hintEl.hidden = false;
-          updateHintBtn();
-        }
-        boxes[0].focus();
-      } else {
-        setGateMood('sleep', 'Mạng đang hơi chập chờn, vợ bấm thử lại chút nha.');
-        errEl.textContent = 'Không kết nối được: ' + e.message;
-        errEl.hidden = false;
-      }
-    }
+    await wait(660);
+
+    stageEl.classList.add('leaving');
+    await wait(300);
+    stageEl.classList.remove('leaving', 'entering');
+    stageEl.innerHTML = `
+      <div class="gt-reveal" style="--rd:${step.reveal.delay}ms">
+        <div class="gt-rev-ic${step.reveal.tone ? ' ' + step.reveal.tone : ''}"><img src="${IMG(step.reveal.img)}" alt=""></div>
+        <div class="gt-rev-k">${esc(step.reveal.kicker)}</div>
+        <div class="gt-rev-title${step.reveal.isDate ? ' date' : ''}">${esc(step.reveal.title)}</div>
+        <div class="gt-rev-rule" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+        <p class="gt-rev-msg">${esc(step.reveal.msg)}</p>
+        <div class="gt-rev-bar" aria-hidden="true"><i></i></div>
+        <p class="gt-rev-cap">${esc(step.reveal.next)}</p>
+      </div>`;
+    if (isGrand) spawnGateHearts();
+    await wait(step.reveal.delay);
   }
 
-  cardEl.onsubmit = e => { e.preventDefault(); unlockGate(getCode()); };
-  if (!err) setTimeout(() => boxes[0]?.focus(), 220);
+  async function enterApp(key, data) {
+    localStorage.wd_key = key;
+    if (questActive) localStorage.setItem(BRIDE_QUEST_KEY, '1');
+    $('#gtWrap')?.classList.add('out');
+    await wait(340);
+    D = normD(data); persist(); render();
+    toast('Chào mừng vợ yêu ♥');
+  }
+
+  // Step 2: Dựng từng vòng thử thách mật mã và gắn tương tác mượt mà
+  function mountStage(stepIdx, { animate = false, initErr = '' } = {}) {
+    const step = GATE_QUEST_STEPS[stepIdx];
+    GATE.step = stepIdx;
+    GATE.hint = 0;
+    GATE.fails = stepIdx === 0 && isWrongKey ? GATE.fails : 0;
+    GATE.show = Boolean(step.defaultShow);
+    cardEl.classList.remove('ok-glow');
+
+    stageEl.classList.remove('leaving', 'entering');
+    stageEl.innerHTML = buildStageHtml(step, GATE.show, initErr);
+    if (animate) {
+      void stageEl.offsetWidth;
+      stageEl.classList.add('entering');
+      setGateMood(step.isFinal ? 'wave' : 'think', step.bubble);
+    }
+
+    const boxes = [...stageEl.querySelectorAll('.gt-box')];
+    const pinEl = $('#gtPin'), heartEl = $('#gtHeart'), progEl = $('#gtProg'), errEl = $('#gtErr'), btnEl = $('#gtBtn'), hintBtn = $('#gtHintBtn'), hintEl = $('#gtHint');
+    const slashes = [...stageEl.querySelectorAll('.gt-slash')];
+    const getCode = () => boxes.map(b => b.value).join('');
+    let prevLen = 0;
+
+    const pulseCenter = () => {
+      if (heartEl) {
+        heartEl.classList.remove('pulse');
+        void heartEl.offsetWidth;
+        heartEl.classList.add('pulse');
+        const r = heartEl.getBoundingClientRect();
+        GATE.fx?.burst(r.left + r.width / 2, r.top + r.height / 2, 'tap');
+      } else {
+        const r = pinEl.getBoundingClientRect();
+        GATE.fx?.burst(r.left + r.width / 2, r.top + r.height / 2, 'tap');
+      }
+    };
+
+    const syncPinUI = () => {
+      boxes.forEach(b => b.classList.toggle('fill', !!b.value));
+      const n = getCode().length;
+      if (progEl) progEl.style.width = (n / 8 * 100) + '%';
+      if (heartEl) {
+        heartEl.classList.toggle('half', n >= 4 && n < 8);
+        heartEl.classList.toggle('full', n === 8);
+      }
+      if (slashes.length) {
+        slashes[0]?.classList.toggle('lit', n >= 2);
+        slashes[1]?.classList.toggle('lit', n >= 4);
+      }
+      btnEl.classList.toggle('ready', n === 8);
+      if ((prevLen < 4 && n >= 4) || (prevLen < 8 && n === 8)) pulseCenter();
+      prevLen = n;
+      pinEl.classList.remove('err');
+    };
+
+    boxes.forEach((box, idx) => {
+      box.addEventListener('focus', () => box.select());
+      box.addEventListener('input', () => {
+        const digits = box.value.replace(/\D/g, '');
+        if (!digits) { box.value = ''; syncPinUI(); return; }
+        let next = Math.min(idx + 1, boxes.length - 1);
+        if (digits.length >= 3) {
+          for (let k = 0; k < digits.length && idx + k < boxes.length; k++) boxes[idx + k].value = digits[k];
+          next = Math.min(idx + digits.length, boxes.length - 1);
+        } else {
+          // Nếu ô đã có số cũ và vợ gõ đè số mới trên mobile, lấy chữ số mới nhất
+          box.value = digits.slice(-1);
+        }
+        syncPinUI();
+        errEl.hidden = true;
+        const code = getCode();
+        if (step.mode === 'couple') {
+          if (code.length === 4 && idx < 4) setGateMood('think', 'Xong phần của vợ rồi — tới phần của chồng nha.');
+          else if (code.length < 8) setGateMood('think', 'Đang kiểm tra trí nhớ của vợ yêu nè…');
+        } else {
+          if (code.length === 4 && idx < 4) setGateMood('think', 'Xong ngày tháng rồi — thêm 4 số năm nữa nha vợ.');
+          else if (code.length < 8) setGateMood('think', step.isFinal ? 'Sắp mở được sổ cưới rồi đó vợ yêu…' : 'Cố lên vợ ơi, nhớ lại kỷ niệm ngày đó nè…');
+        }
+        if (code.length === 8) { box.blur(); setTimeout(() => verifyStep(code), 180); }
+        else boxes[next]?.focus();
+      });
+      box.addEventListener('keydown', e => {
+        if (e.key === 'Backspace' && !box.value && idx > 0) {
+          boxes[idx - 1].value = '';
+          syncPinUI();
+          boxes[idx - 1].focus();
+        } else if (e.key === 'ArrowLeft' && idx > 0) { e.preventDefault(); boxes[idx - 1].focus(); }
+        else if (e.key === 'ArrowRight' && idx < boxes.length - 1) { e.preventDefault(); boxes[idx + 1].focus(); }
+      });
+      box.addEventListener('paste', e => {
+        const text = (e.clipboardData?.getData('text') || '').replace(/\D/g, '');
+        if (!text) return;
+        e.preventDefault();
+        for (let k = 0; k < boxes.length; k++) boxes[k].value = text[k] || '';
+        syncPinUI();
+        const code = getCode();
+        if (code.length === 8) setTimeout(() => verifyStep(code), 180);
+        else boxes[Math.min(code.length, boxes.length - 1)]?.focus();
+      });
+    });
+
+    const eyeBtn = $('#gtEye');
+    eyeBtn.onclick = () => {
+      GATE.show = !GATE.show;
+      boxes.forEach(b => b.type = GATE.show ? 'text' : 'password');
+      eyeBtn.classList.toggle('on', GATE.show);
+      eyeBtn.querySelector('.gt-eye-ic').innerHTML = eyeSvg(GATE.show);
+      eyeBtn.querySelector('.gt-eye-tx').textContent = GATE.show ? 'Ẩn số' : 'Hiện số';
+    };
+
+    const updateHintBtn = () => {
+      const label = GATE.hint === 0
+        ? (step.mode === 'date' ? 'Cần chồng gợi ý chút không vợ?' : 'Quên mật mã rồi hả vợ?')
+        : GATE.hint < step.hints.length
+          ? 'Gợi ý thêm chút nữa đi chồng'
+          : 'Đọc lại gợi ý cuối nè';
+      hintBtn.innerHTML = `${keyHintSvg}<span>${label}</span>`;
+    };
+    updateHintBtn();
+    hintBtn.onclick = () => {
+      GATE.hint = GATE.hint < step.hints.length ? GATE.hint + 1 : 1;
+      hintEl.innerHTML = step.hints[GATE.hint - 1];
+      hintEl.hidden = false;
+      hintEl.style.animation = 'none'; void hintEl.offsetWidth; hintEl.style.animation = '';
+      updateHintBtn();
+      setGateMood(GATE.hint === 2 ? 'idle' : 'think', GATE.hint === 2 ? 'Gợi ý rõ vậy rồi, vợ nhớ ra ngay mà đúng không?' : 'Chồng mở gợi ý nhỏ cho vợ yêu rồi nè.');
+    };
+
+    const handleWrongCode = () => {
+      GATE.fails++;
+      boxes.forEach(b => b.value = '');
+      syncPinUI();
+      pinEl.classList.remove('err'); void pinEl.offsetWidth; pinEl.classList.add('err');
+      const msg = step.fails[Math.min(GATE.fails - 1, step.fails.length - 1)];
+      setGateMood('alert', msg);
+      errEl.textContent = step.wrongErr;
+      errEl.hidden = false;
+      buzz([20, 40, 20]);
+      if (GATE.fails >= 2 && GATE.hint === 0) {
+        GATE.hint = 1;
+        hintEl.innerHTML = step.hints[0];
+        hintEl.hidden = false;
+        updateHintBtn();
+      }
+      boxes[0]?.focus();
+    };
+
+    // Step 3: Xác thực vòng hiện tại — vòng 1 kiểm tra Apps Script (key chính), 2 vòng sau kiểm tra cục bộ
+    async function verifyStep(code) {
+      if (GATE.busy) return;
+      if (code.length < 8) {
+        errEl.textContent = step.shortErr;
+        errEl.hidden = false;
+        pinEl.classList.remove('err'); void pinEl.offsetWidth; pinEl.classList.add('err');
+        setGateMood('alert', 'Còn thiếu vài số nữa đó vợ yêu ơi!');
+        (boxes.find(b => !b.value) || boxes[0]).focus();
+        return;
+      }
+
+      GATE.busy = true;
+      errEl.hidden = true;
+      boxes.forEach(b => b.disabled = true);
+      btnEl.disabled = true;
+
+      if (step.id === 'key') {
+        btnEl.innerHTML = '<span class="gt-spin"></span><span>Đang kiểm tra mật mã…</span>';
+        setGateMood('think', 'Chờ chút nha, đang kiểm tra mật mã của tụi mình…');
+        try {
+          const data = await api({ action: 'all' }, code);
+          GATE.fails = 0; GATE.hint = 0;
+          if (!questActive) {
+            setGateMood('wave', 'Đúng chuẩn luôn! Chào mừng vợ yêu vào sổ cưới của tụi mình.');
+            btnEl.innerHTML = '<span>Mở khóa thành công</span>';
+            boxes.forEach((b, i) => { b.style.setProperty('--wd', `${i * 36}ms`); b.classList.add('win'); });
+            cardEl.classList.add('ok-glow');
+            fireCardBurst('unlock');
+            await wait(860);
+            await enterApp(code, data);
+            return;
+          }
+          // Giữ tạm key và dữ liệu trong bộ nhớ, chỉ lưu chính thức sau khi vượt qua đủ 3 lần nhập
+          GATE.pendingKey = code;
+          GATE.pendingData = data;
+          btnEl.innerHTML = '<span>Đúng chuẩn luôn ♥</span>';
+          await playStepSuccess(boxes, step, false);
+          stageEl.classList.add('leaving');
+          await wait(300);
+          GATE.busy = false;
+          mountStage(1, { animate: true });
+        } catch (e) {
+          GATE.busy = false;
+          boxes.forEach(b => b.disabled = false);
+          btnEl.disabled = false;
+          btnEl.innerHTML = `${ringsBtnSvg}<span>${esc(step.btnLabel)}</span>`;
+          if (/sai mã/i.test(e.message)) {
+            handleWrongCode();
+          } else {
+            setGateMood('sleep', 'Mạng đang hơi chập chờn, vợ bấm thử lại chút nha.');
+            errEl.textContent = 'Không kết nối được: ' + e.message;
+            errEl.hidden = false;
+          }
+        }
+        return;
+      }
+
+      // Vòng 2 & Vòng cuối: tạo nhịp chờ hồi hộp ~1 giây rồi kiểm tra mã kỷ niệm cục bộ (không lưu vào key)
+      btnEl.innerHTML = `<span class="gt-spin"></span><span>${step.isFinal ? 'Đang kiểm tra câu cuối…' : 'Đang kiểm tra đáp án…'}</span>`;
+      setGateMood('think', step.isFinal ? 'Hồi hộp quá, để chồng kiểm tra đáp án câu cuối nha…' : 'Hồi hộp quá, để chồng xem vợ nhớ chuẩn không nha…');
+      await wait(1000);
+
+      if (_hk(code) !== step.hash) {
+        GATE.busy = false;
+        boxes.forEach(b => b.disabled = false);
+        btnEl.disabled = false;
+        btnEl.innerHTML = `${ringsBtnSvg}<span>${esc(step.btnLabel)}</span>`;
+        handleWrongCode();
+        return;
+      }
+
+      GATE.fails = 0; GATE.hint = 0;
+      const isLast = stepIdx === GATE_QUEST_STEPS.length - 1;
+      btnEl.innerHTML = isLast ? '<span>Mở sổ cưới thành công ♥</span>' : '<span>Đúng chuẩn luôn ♥</span>';
+      await playStepSuccess(boxes, step, isLast);
+
+      if (!isLast) {
+        stageEl.classList.add('leaving');
+        await wait(300);
+        GATE.busy = false;
+        mountStage(stepIdx + 1, { animate: true });
+      } else {
+        await enterApp(GATE.pendingKey, GATE.pendingData);
+      }
+    }
+
+    submitCurrent = () => verifyStep(getCode());
+    if (!initErr) setTimeout(() => boxes[0]?.focus(), animate ? 260 : 220);
+  }
+
+  cardEl.onsubmit = e => { e.preventDefault(); submitCurrent(); };
+  mountStage(0, {
+    animate: false,
+    initErr: err ? (isWrongKey ? 'Mật mã chưa khớp rồi vợ ơi, thử lại hoặc xem gợi ý bên dưới nhé.' : err) : '',
+  });
 }
 
 // ---------- Thiệp đếm ngược kỷ niệm (Story 9:16 & Vuông 1:1 — Warm Pearl Stationery) ----------
@@ -7996,6 +8352,7 @@ if (location.search.includes('test')) {
   console.assert(capsuleStatus({ unlockMode: 'wedding' }, new Date(2027, 10, 20)).locked === false, 'capsule unlocked');
   console.assert(brideJourneyStage(0).img === 'heart' && brideJourneyStage(50).img === 'bouquet' && brideJourneyStage(95).img === 'ring', 'brideJourneyStage');
   console.assert(homeMascotMood(new Date(2027, 4, 10, 23, 0), 100, 0) === 'sleep' && homeMascotMood(new Date(2027, 4, 10, 10, 0), 100, 2) === 'alert' && homeMascotMood(new Date(2027, 4, 10, 10, 0), null, 0) === 'think', 'homeMascotMood');
+  console.assert(GATE_QUEST_STEPS.length === 3 && _hk('03062017') === GATE_QUEST_STEPS[1].hash && _hk('17032024') === GATE_QUEST_STEPS[2].hash && GATE_QUEST_STEPS[2].promptTag === 'Chồng hỏi vợ câu cuối', 'bride 3-step quest');
   D = keep; console.log('self-test xong');
 }
 
