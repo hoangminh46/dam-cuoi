@@ -1,4 +1,4 @@
-const CACHE = 'dam-cuoi-shell-v40';
+const CACHE = 'dam-cuoi-shell-v41';
 // Thêm/bớt file trong css/ hoặc js/ thì phải sửa danh sách này và tăng số phiên bản CACHE
 const SHELL = ['./', './index.html', './manifest.json', './img/apple-touch-icon.png', './img/icon-192.png',
   './css/style.css',
@@ -9,7 +9,7 @@ const SHELL = ['./', './index.html', './manifest.json', './img/apple-touch-icon.
   './img/fx/petals.webp', './img/fx/butterfly.webp'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' }))) // bỏ qua cache HTTP: không lưu nhầm bản cũ).catch(() => {}));
   self.skipWaiting();
 });
 
@@ -49,7 +49,8 @@ self.addEventListener('fetch', e => {
       .then(res => {
         if (res && res.ok && res.type === 'basic') {
           const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+          // waitUntil: iOS hay tắt SW sớm, không chờ thì bản mới không kịp ghi vào cache
+          e.waitUntil(caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {}));
         }
         return res;
       })
